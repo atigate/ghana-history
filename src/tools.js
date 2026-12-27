@@ -1,14 +1,19 @@
 (() => {
 const T=window.TRAVEL,box=document.querySelector('.tools');
 const A=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)).filter(c=>c!=='\\'&&c!=='<').join('');
-const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-let R=null;
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ɔ/g,'o').replace(/ɛ/g,'e').replace(/ŋ/g,'ng').replace(/[^a-z0-9]+/g,' ').trim();
+let R=null,N=0;const exact={};
 /* ---------- the sums (no page access, so they can be tested alone) ---------- */
 const at=(i,j)=>{if(i<j)[i,j]=[j,i];return i*(i-1)/2+j};
-const road=(i,j)=>{if(i===j)return{km:0,h:0};const p=at(i,j),v=A.indexOf(R.d[p*2])*90+A.indexOf(R.d[p*2+1]),km=v<4000?v/10:400+(v-4000)/4;return{km,h:km/A.indexOf(R.v[p])}};
+// the first N places have measured distances. The others (data/more-places.json) are estimated from the nearest measured places until the real road is looked up
+const crow=(i,j)=>{const p=R.pts[i],q=R.pts[j];return 111.2*Math.hypot(p[1]-q[1],(p[2]-q[2])*.99)};
+const close={},anchors=i=>i<N?[[i,0]]:close[i]||=R.pts.slice(0,N).map((_,k)=>[k,crow(i,k)*1.35]).filter(x=>!R.pts[x[0]][5]).sort((a,b)=>a[1]-b[1]).slice(0,4);
+const pair=(i,j)=>i<j?i+'-'+j:j+'-'+i;
+function guess(i,j){const c=crow(i,j);let o={km:c*1.4,h:c*1.4/35};if(c>12){o=null;for(const[a,x]of anchors(i))for(const[b,y]of anchors(j)){const m=road(a,b),v={km:m.km+x+y,h:m.h+(x+y)/35};if(!o||v.km<o.km)o=v}o.km=Math.max(o.km,c*1.1)}return{...o,est:true}}
+const road=(i,j)=>{if(i===j)return{km:0,h:0};if(i>=N||j>=N)return exact[pair(i,j)]||guess(i,j);const p=at(i,j),v=A.indexOf(R.d[p*2])*90+A.indexOf(R.d[p*2+1]),km=v<4000?v/10:400+(v-4000)/4;return{km,h:km/A.indexOf(R.v[p])}};
 const idx=n=>R.pts.findIndex(p=>p[0]===n);
 // towns on the edge of Accra and Kumasi use those cities' coach stations
-const hub=i=>{for(const[c,n,d]of[['Accra','Accra Central',35],['Kumasi','Kumasi',15]])if(road(i,idx(n)).km<d)return c;return R.pts[i][0]};
+const hub=i=>{for(const[c,n,d]of[['Accra','Accra Central',35],['Kumasi','Kumasi',15]])if(road(i,idx(n)).km<d)return c;if(i>=N){const t=anchors(i).find(([k,d])=>d<14&&R.pts[k][4]==='t');if(t)return R.pts[t[0]][0]}return R.pts[i][0]};
 const trotro=km=>Math.max(3,2.5+.42*km),ride=km=>Math.max(9,4+3.9*km);
 const coach=(i,j,km)=>{const a=hub(i),b=hub(j),f=T.coach[a]?.[b]||T.coach[b]?.[a];return f?{f,seen:true}:{f:[Math.round(45+.34*km),Math.round(55+.46*km)],seen:false}};
 // airports sit outside town, so allow at least a 6 km ride
@@ -27,7 +32,8 @@ function quote(a,b,{out=0,ret=out,back=true,n=1}={}){if(a.c===b.c)return{err:'Bo
  return{legs,via:ends.length>1,lo:legs.reduce((s,l)=>s+l.lo,0)*n,hi:legs.reduce((s,l)=>s+l.hi,0)*n,seen:legs.every(l=>l.seen),months:legs.every(l=>l.f.m)?Array.from({length:12},(_,i)=>mean(tot(back?[i,i]:[i]))):null}}
 // towns the road passes: going through a stop must add nothing to the distance or the time, and all stops must agree with each other
 function along(i,j){const{km:D,h:H}=road(i,j),near=(x,y,t)=>Math.abs(x-y)<=t;
- const c=R.pts.map((p,k)=>{const a=road(i,k),b=road(k,j);return{k,t:p[0],a:a.km,x:Math.abs(a.km+b.km-D),y:Math.abs(a.h+b.h-H),b:b.km,ok:p[4]==='t'&&!p[5]}}).filter(x=>x.ok&&x.k!==i&&x.k!==j&&x.a>D*.03&&x.b>D*.03&&x.x<=.5+D*.004&&x.y<=.05+H*.05).sort((x,y)=>x.x/D+x.y/H-y.x/D-y.y/H);
+ if(i>=N||j>=N)return exact[pair(i,j)]?.way?.(i)||[];
+ const c=R.pts.slice(0,N).map((p,k)=>{const a=road(i,k),b=road(k,j);return{k,t:p[0],a:a.km,x:Math.abs(a.km+b.km-D),y:Math.abs(a.h+b.h-H),b:b.km,ok:p[4]==='t'&&!p[5]}}).filter(x=>x.ok&&x.k!==i&&x.k!==j&&x.a>D*.03&&x.b>D*.03&&x.x<=.5+D*.004&&x.y<=.05+H*.05).sort((x,y)=>x.x/D+x.y/H-y.x/D-y.y/H);
  const o=[];for(const x of c)if(o.every(y=>{const g=Math.abs(x.a-y.a);return g>1&&near(road(x.k,y.k).km,g,.6+g*.01)}))o.push(x);return o.sort((x,y)=>x.a-y.a)}
 const ports=()=>[['Accra International Airport','Accra'],['Kumasi','Kumasi'],['Tamale','Tamale'],['Sekondi-Takoradi','Takoradi'],['Sunyani','Sunyani']].map(([n,k])=>({i:idx(n),k}));
 function flight(i,j,n){const P=ports(),near=x=>P.map(p=>({...p,km:road(x,p.i).km})).sort((a,b)=>a.km-b.km)[0],a=near(i),b=near(j),direct=road(i,j).km;
@@ -47,7 +53,13 @@ function trip(c,{n=1,nights=7,daily=90,visa=c.vc,usd=T.usd,by='air',start=0}={})
  const get=start*2*n/usd,parts=[[by==='road'?'Return coach':'Return flight',t[0]*n,t[1]*n],['Stay, food and local transport',daily*nights*n*.85,daily*nights*n*1.15],['Visa',visa*n,visa*n]];
  if(get)parts.push(['Getting to the airport or station and back',get*.85,get*1.2]);
  return{parts,lo:parts.reduce((s,p)=>s+p[1],0),hi:parts.reduce((s,p)=>s+p[2],0)}}
-window.CALC={load:r=>R=r,quote,along,AIR,road,idx,fares,trip,flight,coach};
+// measured towns within 1.5 km of a road line, in the order the road meets them
+function beside(line,D){const at=[0];for(let k=1;k<line.length;k++)at.push(at[k-1]+111.2*Math.hypot(line[k][0]-line[k-1][0],(line[k][1]-line[k-1][1])*.99));const f=D/(at.at(-1)||1),o=[];
+ for(let k=0;k<N;k++){const p=R.pts[k];if(p[4]!=='t'||p[5])continue;let m=1.5,a=-1;for(let n=0;n<line.length;n++){const y=line[n][0]-p[1],x=line[n][1]-p[2];if(y>.02||y<-.02||x>.02||x<-.02)continue;const d=111.2*Math.hypot(y,x*.99);if(d<m){m=d;a=at[n]*f}}if(a>D*.03&&a<D*.97)o.push({k,t:p[0],a,b:D-a})}return o.sort((x,y)=>x.a-y.a)}
+const KIND=['','Town','Suburb','Village','Small settlement','Landmark'];
+function more(m){for(const l of m.rows.split('\n')){const[t,a,b,k,n,alt]=l.split('|');R.pts.push([t,a/1000,b/1000,m.near[n],'m',0,+k,alt||''])}for(const p of R.pts.slice(0,N))if(m.alt[p[0]])p[7]=m.alt[p[0]]}
+const took=r=>{R=r;N=r.pts.length};
+window.CALC={load:took,more,exact,pair,beside,size:()=>N,quote,along,AIR,road,idx,fares,trip,flight,coach};
 if(!box)return;
 /* ---------- the page ---------- */
 const $=(s,r=box)=>r.querySelector(s),$$=(s,r=box)=>[...r.querySelectorAll(s)],root=document.body.dataset.root||'';
@@ -55,23 +67,30 @@ const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 const money=v=>'GH₵'+Math.round(v<100?v:v<1000?Math.round(v/5)*5:Math.round(v/10)*10).toLocaleString('en-GB');
 const span=(a,b)=>money(a)===money(b)?money(a):`${money(a)} to ${money(b)}`;
 const hrs=h=>{const m=Math.max(5,Math.round(h*60/5)*5);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
+const hspan=(a,b)=>hrs(a)===hrs(b)?hrs(a):`${hrs(a)} to ${hrs(b)}`;
 const kms=k=>k<10?k.toFixed(1):Math.round(k).toLocaleString('en-GB');
 const cap=s=>s.replace(/(^|-)(\w)/g,(_,a,b)=>(a?' ':'')+b.toUpperCase());
-let loading;const load=()=>loading||=new Promise((ok,no)=>{if(R)return ok();const s=el('script',{src:root+'roads.js'});s.onload=()=>{R=window.ROADS;ok()};s.onerror=()=>{loading=null;no()};document.head.append(s)});
-const towns=()=>R.pts.map((p,i)=>({v:i,t:p[0],s:p[4]==='p'?'Place to visit':cap(p[3])}));
+let loading;const load=()=>loading||=new Promise((ok,no)=>{if(R)return ok();const s=el('script',{src:root+'roads.js'});s.onload=()=>{took(window.ROADS);ok()};s.onerror=()=>{loading=null;no()};document.head.append(s)});
+let moreLoad;const loadMore=()=>moreLoad||=load().then(()=>new Promise((ok,no)=>{const s=el('script',{src:root+'more-places.js'});s.onload=()=>{more(window.MORE);ok()};s.onerror=()=>{moreLoad=null;no()};document.head.append(s)}));
+let townList=[];const towns=()=>townList.length===R.pts.length&&townList.full===!!R.pts[N]?townList:(townList=R.pts.map((p,i)=>{const x={v:i,t:p[0],s:p[4]==='p'?'Place to visit':i<N?cap(p[3]):`${KIND[p[6]]} near ${p[3]}`,k:i<N?0:p[6],f:fold(p[0]),a:(p[7]||'').split(';').map(fold).filter(Boolean)};x.h=x.f+' '+fold(x.s);x.b=p[0].includes(',')?fold(p[0].split(',')[0]):x.f;return x}),townList.full=!!R.pts[N],townList);
 const lands=T.africa.map((c,i)=>({v:i,t:c.c,s:c.city}));
-const alias={'circle':'Circle, Accra','kwame nkrumah circle':'Circle, Accra','accra':'Accra Central','airport':'Accra International Airport','kotoka':'Accra International Airport','takoradi':'Sekondi-Takoradi','sekondi':'Sekondi-Takoradi','ivory coast':"Côte d'Ivoire",'drc':'Congo, Democratic Republic','swaziland':'Eswatini','asankrangwa':'Asankragua'};
+const alias={'circle':'Circle, Accra','kwame nkrumah circle':'Circle, Accra','accra':'Accra Central','airport':'Accra International Airport','kotoka':'Accra International Airport','takoradi':'Sekondi-Takoradi','sekondi':'Sekondi-Takoradi','ivory coast':"Côte d'Ivoire",'drc':'Congo, Democratic Republic','swaziland':'Eswatini','asankrangwa':'Asankragua','asofua':'Asuofia','asuofua':'Asuofia','tech junction':'Kwame Nkrumah University of Science & Technology'};
 function search(list,q){const f=fold(q);if(!f)return list.slice(0,8);const al=Object.keys(alias).filter(k=>k.startsWith(f)).map(k=>fold(alias[k]));
- return list.map(x=>{const n=fold(x.t),h=n+' '+fold(x.s);const s=al.includes(n)||al.includes(fold(x.s))?-1:n===f?-2:n.startsWith(f)?0:(' '+n).includes(' '+f)?1:f.split(' ').every(w=>h.includes(w))?2:9;return[s+n.length/100,x]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1])}
+ const W=f.split(' '),hit=list.map(x=>{const n=x.f??fold(x.t),h=x.h??n+' '+fold(x.s),a=x.a||[];const s=al.includes(n)||!x.f&&al.includes(fold(x.s))?-1:n===f?-2:n.split(' ')[0]===f&&x.t.includes(',')?-1.9:a.includes(f)?-.8:n.startsWith(f)?0:(' '+n).includes(' '+f)?1:a.some(y=>y.startsWith(f))?1.2:W.every(w=>h.includes(w))?2:9;return[s+(x.k||0)*.12+n.length/100,x]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);
+ if(hit.length>5||f.length<4)return hit;const o=alike(list,f).filter(x=>!hit.includes(x));if(!hit.length)o.alike=true;return hit.length?[...hit,...o.slice(0,6-hit.length)]:o}
+// nothing matched: offer names with a similar spelling
+function alike(list,f){const max=f.length<6?1:2,gap=(a,b)=>{if(Math.abs(a.length-b.length)>max)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];let m=i;for(let j=1;j<=b.length;j++){q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(q[j]<m)m=q[j]}if(m>max)return 9;p=q}return p[b.length]};
+ const o=list.map(x=>[Math.min(...(x.f?[x.b,...x.a]:[fold(x.t),fold(x.t.split(',')[0])]).map(n=>gap(f,n)))+(x.k||0)*.12,x]).filter(x=>x[0]<max+1).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1]);return o}
 function picker(id,get,onpick){const i=$('#'+id),w=i.parentNode,b=el('div',{className:'opts',id:id+'-o',hidden:true});b.setAttribute('role','listbox');w.append(b);
  Object.entries({role:'combobox','aria-autocomplete':'list','aria-controls':b.id,'aria-expanded':'false'}).forEach(a=>i.setAttribute(...a));
  let cur=null,on=-1,hits=[];const shut=()=>{b.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')};
  const set=(x,quiet)=>{cur=x;i.value=x?x.t:'';i.setCustomValidity('');shut();if(!quiet)onpick()};
- const mark=()=>{[...b.children].forEach((d,n)=>{d.classList.toggle('on',n===on);d.setAttribute('aria-selected',n===on)});if(on>=0){i.setAttribute('aria-activedescendant',`${id}-${on}`);b.children[on].scrollIntoView({block:'nearest'})}};
- const show=q=>{hits=search(get(),q);on=q&&hits.length?0:-1;b.replaceChildren(...(hits.length?hits.map((x,n)=>{const d=el('div',{id:`${id}-${n}`},x.t,el('span',{textContent:x.s}));d.setAttribute('role','option');d.onmousedown=e=>{e.preventDefault();set(x)};return d}):[el('div',{textContent:'Not in our list. Try another name nearby.'})]));b.hidden=false;i.setAttribute('aria-expanded','true');mark()};
- i.onfocus=()=>{i.select();load().then(()=>{if(document.activeElement===i)show('')}).catch(fail)};i.oninput=()=>load().then(()=>show(i.value)).catch(fail);
+ const mark=()=>{[...b.querySelectorAll('[role=option]')].forEach((d,n)=>{d.classList.toggle('on',n===on);d.setAttribute('aria-selected',n===on)});if(on>=0){i.setAttribute('aria-activedescendant',`${id}-${on}`);b.querySelector('.on').scrollIntoView({block:'nearest'})}};
+ const show=q=>{hits=search(get(),q);const part=q&&get===towns&&!R.pts[N];if(part&&hits.alike)hits=[];on=q&&hits.length?0:-1;b.replaceChildren(...(hits.alike&&hits.length?[el('p',{textContent:'No exact match. Did you mean:'})]:[]),...(hits.length?hits.map((x,n)=>{const d=el('div',{id:`${id}-${n}`},x.t,el('span',{textContent:x.s}));d.setAttribute('role','option');d.onmousedown=e=>{e.preventDefault();set(x)};return d}):[el('div',{textContent:part&&!gone?'Loading more places…':part?'The full list could not load. Check your connection.':'Not in our list. Try another name nearby.'})]));b.hidden=false;i.setAttribute('aria-expanded','true');mark()};
+ let wait=false,gone=false;const grow=()=>{if(get!==towns||R.pts[N]||wait)return;wait=true;const end=ok=>{wait=false;gone=!ok;if(!b.hidden&&i.value!==cur?.t)show(i.value)};loadMore().then(()=>end(true),()=>end(false))};
+ i.onfocus=()=>{i.select();load().then(()=>{if(document.activeElement===i)show('');grow()}).catch(fail)};i.oninput=()=>load().then(()=>{show(i.value);grow()}).catch(fail);
  i.onkeydown=e=>{if(e.key==='Escape')shut();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(b.hidden)return show('');if(hits.length){on=(on+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;mark()}}if(e.key==='Enter'){e.preventDefault();if(!b.hidden&&on>=0&&hits[on])set(hits[on]);else settle()}};
- const settle=()=>{shut();if(!i.value.trim()){i.value=cur?cur.t:'';return}if(cur&&i.value===cur.t)return;const h=search(get(),i.value)[0];if(h)set(h);else{cur=null;onpick()}};i.onblur=settle;
+ const settle=()=>{shut();if(!i.value.trim()){i.value=cur?cur.t:'';return}if(cur&&i.value===cur.t)return;const go=()=>{const h=search(get(),i.value);if(h.length&&!h.alike)set(h[0]);else{cur=null;onpick()}};if(get===towns&&!R?.pts[N]){const v=i.value;loadMore().catch(()=>{}).then(()=>{if(i.value===v)go()})}else go()};i.onblur=settle;
  return{get v(){return cur?cur.v:null},set,get text(){return i.value},get item(){return cur}}}
 const fail=()=>$$('.out').forEach(o=>o.replaceChildren(el('p',{className:'opt',textContent:'The road distances did not load. Check your connection and reload the page.'})));
 const num=(id,lo,hi,d)=>{const e=$('#'+id),v=parseFloat(e.value);return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
@@ -87,7 +106,11 @@ const stops=(from,to,km,way)=>{const pick=picks(km,way);if(!pick.length)return''
 /* live map: Leaflet is served from this site, map pictures come from OpenStreetMap and the road line from OSRM. If either is unreachable the simple drawing or a dashed line takes over. */
 let leaf;const leaflet=()=>leaf||=new Promise((ok,no)=>{const c=el('link',{rel:'stylesheet',href:root+'leaflet/leaflet.css'}),s=el('script',{src:root+'leaflet/leaflet.js'});let n=0;const f=()=>++n===2&&ok(window.L);c.onload=s.onload=f;c.onerror=s.onerror=()=>{leaf=null;no()};document.head.append(c,s)});
 const unpack=t=>{const o=[];let i=0,a=0,b=0;const next=()=>{let c,k=0,v=0;do{c=t.charCodeAt(i++)-63;v|=(c&31)<<k;k+=5}while(c>=32);return v&1?~(v>>1):v>>1};while(i<t.length){a+=next();b+=next();o.push([a/1e5,b/1e5])}return o};
-const roadLine={};const getLine=(p,q)=>roadLine[[p,q]]||=fetch(`https://router.project-osrm.org/route/v1/driving/${p[2]},${p[1]};${q[2]},${q[1]}?overview=full&geometries=polyline`,{signal:AbortSignal.timeout(12000)}).then(x=>x.json()).then(x=>{if(x.code!=='Ok')throw 0;return unpack(x.routes[0].geometry)}).catch(e=>{delete roadLine[[p,q]];throw e});
+const roadLine={};const getLine=(p,q)=>{const k=[p[2],p[1]]+';'+[q[2],q[1]];return roadLine[k]||=fetch(`https://router.project-osrm.org/route/v1/driving/${k}?overview=full&geometries=polyline`,{signal:AbortSignal.timeout(12000)}).then(x=>x.json()).then(x=>{if(x.code!=='Ok')throw 0;const l=unpack(x.routes[0].geometry);l.km=x.routes[0].distance/1000;l.h=x.routes[0].duration/3600;l.off=x.waypoints.map(w=>w.distance/1000);return l}).catch(e=>{delete roadLine[k];throw e})};
+// ask for the measured road when either place has only an estimate, then run the sums again
+const tried={};function measure(a,b,again){const k=pair(a,b);if(!road(a,b).est||tried[k])return tried[k]==='busy';tried[k]='busy';
+ getLine(R.pts[a],R.pts[b]).then(l=>{[a,b].forEach((i,n)=>{if(i>=N&&l.off[n]>=1)R.pts[i][5]=Math.round(l.off[n]*10)/10});const w=beside(l,l.km);if(l.km<.05)throw 0;exact[k]={km:l.km,h:l.h,way:i=>i===a?w:[...w].reverse().map(x=>({...x,a:x.b,b:x.a}))};tried[k]='done'},()=>{throw 0}).catch(()=>{tried[k]='failed';setTimeout(()=>delete tried[k],60000)}).then(again);return true}
+const estNote=(a,b)=>road(a,b).est?[el('p',{className:'check',textContent:tried[pair(a,b)]==='busy'?'This is a first estimate. Measuring the exact road…':'This is our estimate. The exact road could not be measured just now.'})]:[];
 const live={box:null,map:null,layer:null,turn:0,all:null};
 const fit=()=>live.map&&live.all&&live.map.fitBounds(live.all,{paddingTopLeft:[46,62],paddingBottomRight:[46,72],maxZoom:15,animate:false});
 function liveMap(a,b,way,km){const t=++live.turn,p=R.pts[a],q=R.pts[b];
@@ -112,23 +135,23 @@ function liveMap(a,b,way,km){const t=++live.turn,p=R.pts[a],q=R.pts[b];
 const dA=picker('d-from',towns,distance),dB=picker('d-to',towns,distance);
 function distance(){const o=$('#d-out');if(missing(o,dA,dB))return;const a=dA.v,b=dB.v,{km,h}=road(a,b),p=R.pts[a],q=R.pts[b];
  if(a===b)return o.replaceChildren(el('p',{className:'opt',textContent:'Both ends are the same place. Choose a different one.'}));
- const way=along(a,b),off=[p,q].filter(x=>x[5]).map(x=>`${x[0]} is about ${x[5]} km beyond the nearest mapped road, so add that part.`);
- o.replaceChildren(big(`${p[0]} to ${q[0]}`,`${kms(km)} km`,`About ${hrs(h*1.15)} to ${hrs(h*1.6)} by car, depending on traffic and the road.`),liveMap(a,b,way,km),
+ measure(a,b,()=>{if(dA.v===a&&dB.v===b)distance()});const way=along(a,b),off=[p,q].filter(x=>x[5]).map(x=>`${x[0]} is about ${x[5]} km beyond the nearest mapped road, so add that part.`);
+ o.replaceChildren(big(`${p[0]} to ${q[0]}`,`${road(a,b).est?'About ':''}${kms(km)} km`,`About ${hspan(h*1.15,h*1.6)} by car, depending on traffic and the road.`),...estNote(a,b),liveMap(a,b,way,km),
   ...off.map(t=>el('p',{className:'opt',textContent:t})),stops(p[0],q[0],km,way),el('p',{className:'hint',textContent:`By road. That is ${kms(km*2)} km there and back.`}),
   el('div',{className:'acts'},act('What will it cost?',()=>{gA.set(dA.item,1);gB.set(dB.item,1);tab('fare',true);cost()},'btn')));keep('distance',{from:p[0],to:q[0]})}
 /* fares in Ghana */
 const gA=picker('g-from',towns,cost),gB=picker('g-to',towns,cost);
 function cost(){const o=$('#g-out');if(missing(o,gA,gB))return;const a=gA.v,b=gB.v;if(a===b)return o.replaceChildren(el('p',{className:'opt',textContent:'Both ends are the same place. Choose a different one.'}));
- const n=Math.round(num('g-n',1,50,1)),back=$('#g-back').value==='2',r=fares(a,b,{n,back,use:num('g-use',3,40,10),fuel:num('g-fuel',1,200,T.petrol)}),x=r.o[0],fast=[...r.o].sort((p,q)=>p.t[0]+p.t[1]-q.t[0]-q.t[1])[0];
- o.replaceChildren(big(`${R.pts[a][0]} to ${R.pts[b][0]}, ${n} ${n===1?'person':'people'}, ${back?'return':'one way'}`,`From ${money(x.lo)}`,`${kms(r.km)} km by road. Cheapest: ${x.name.toLowerCase().replace(/bolt|uber|yango/g,w=>w[0].toUpperCase()+w.slice(1))}.`),
-  ...r.o.map((v,i)=>opt(v.name,span(v.lo,v.hi),[`${hrs(v.t[0])} to ${hrs(v.t[1])}${back?' each way':''}. ${v.note}`],[...(i?[]:['Cheapest']),...(v===fast?['Fastest']:[]),v.id==='car'?'Worked out from fuel price':v.seen?'From published fares':'Our estimate'],!i)),
+ measure(a,b,()=>{if(gA.v===a&&gB.v===b)cost()});const n=Math.round(num('g-n',1,50,1)),back=$('#g-back').value==='2',r=fares(a,b,{n,back,use:num('g-use',3,40,10),fuel:num('g-fuel',1,200,T.petrol)}),x=r.o[0],fast=[...r.o].sort((p,q)=>p.t[0]+p.t[1]-q.t[0]-q.t[1])[0];
+ o.replaceChildren(big(`${R.pts[a][0]} to ${R.pts[b][0]}, ${n} ${n===1?'person':'people'}, ${back?'return':'one way'}`,`From ${money(x.lo)}`,`${kms(r.km)} km by road. Cheapest: ${x.name.toLowerCase().replace(/bolt|uber|yango/g,w=>w[0].toUpperCase()+w.slice(1))}.`),...estNote(a,b),
+  ...r.o.map((v,i)=>opt(v.name,span(v.lo,v.hi),[`${hspan(v.t[0],v.t[1])}${back?' each way':''}. ${v.note}`],[...(i?[]:['Cheapest']),...(v===fast?['Fastest']:[]),v.id==='car'?'Worked out from fuel price':v.seen?'From published fares':'Our estimate'],!i)),
   ...(r.km>=150&&!r.o.some(v=>v.id==='air')?[el('p',{className:'hint',textContent:'No sensible flight for this trip. Domestic flights serve Accra, Kumasi, Tamale, Takoradi and Sunyani.'})]:[]),
   el('div',{className:'acts'},act('Show the route',()=>{dA.set(gA.item,1);dB.set(gB.item,1);tab('distance',true);distance()}),...(r.o.some(v=>v.id==='air')?[act('Compare flights',()=>{const f=flight(a,b,1);fA.set(air(f.from),1);fB.set(air(f.to),1);$('#f-back').value=back?'2':'1';$('#f-n').value=n;tab('flights',true);flights()},'btn')]:[])));keep('fare',{from:R.pts[a][0],to:R.pts[b][0]})}
 /* africa */
 const aT=picker('a-to',()=>lands,()=>{if(aT.v!==null){const c=T.africa[aT.v];$('#a-visa').value=c.vc;$('#a-by').value='air';$('#a-byl').hidden=!c.road}africa()}),aF=picker('a-from',towns,africa);
 const vis={free:c=>`No visa needed for Ghanaian passports${c.days?` for up to ${c.days} days`:''}.`,arrival:()=>'Visa on arrival for Ghanaian passports.',either:()=>'Ghanaian passports can use an eVisa or get a visa on arrival.',visa:()=>'Ghanaian passports need a visa before travel. Apply at the embassy.',evisa:()=>'Ghanaian passports need an eVisa. Apply online before you book.',eta:()=>'Ghanaian passports need an electronic travel authorisation before travel.'};
 function africa(){const o=$('#a-out');if(missing(o,aT,aF))return;const c=T.africa[aT.v],n=Math.round(num('a-n',1,50,1)),nights=Math.round(num('a-nights',0,365,7)),usd=num('a-usd',1,1000,T.usd),by=c.road?$('#a-by').value:'air';
- const s=aF.v,km=road(s,idx('Accra International Airport')).km,start=km<60?ride(km)/n*Math.ceil(n/4):coach(s,idx('Accra Central'),km).f[0];
+ const s=aF.v;measure(s,idx('Accra International Airport'),()=>{if(aF.v===s)africa()});const km=road(s,idx('Accra International Airport')).km,start=km<60?ride(km)/n*Math.ceil(n/4):coach(s,idx('Accra Central'),km).f[0];
  const r=trip(c,{n,nights,daily:num('a-day',0,5000,90),visa:num('a-visa',0,2000,c.vc),usd,by,start});const d=v=>'$'+(Math.round(v/5)*5).toLocaleString('en-GB'),two=(a,b)=>d(a)===d(b)?d(a):`${d(a)} to ${d(b)}`;
  const t=r.parts[0];
  o.replaceChildren(big(`Ghana to ${c.city}, ${c.c}. ${n} ${n===1?'person':'people'}, ${nights} night${nights===1?'':'s'}`,span(r.lo*usd,r.hi*usd),`About ${two(r.lo,r.hi)} in US dollars, for the whole trip.`),
@@ -167,7 +190,7 @@ $$('.swap').forEach(b=>b.onclick=()=>{const[x,y,go]={d:[dA,dB,distance],g:[gA,gB
 $$('#p-fare .n').forEach(e=>e.oninput=cost);$$('#p-africa .n').forEach(e=>e.oninput=africa);$$('#p-flights .n').forEach(e=>e.oninput=flights);$('#f-out').oninput=()=>{const o=day($('#f-out').value),b=day($('#f-ret').value);if(o){$('#f-ret').min=$('#f-out').value;if(!b||b<o)$('#f-ret').value=iso(new Date(+o+7*DAY))}flights()};
 $$('form').forEach(f=>f.onsubmit=e=>e.preventDefault());
 $('#a-style').onchange=e=>{if(e.target.value)$('#a-day').value=e.target.value;africa()};$('#a-day').addEventListener('input',()=>{$('#a-style').value=[...$('#a-style').options].some(o=>o.value===$('#a-day').value)?$('#a-day').value:''});
-function start(){load().then(()=>{const q=new URLSearchParams(onPage?location.search:''),t=run[q.get('t')]?q.get('t'):'distance',L=towns(),g=(n,d)=>n&&(L.find(x=>fold(x.t)===fold(n))||L.find(x=>x.t===alias[fold(n)]))||L.find(x=>x.t===d);
+function start(){load().then(()=>{const q=new URLSearchParams(onPage?location.search:''),has=n=>!n||towns().some(x=>x.f===fold(n))||alias[fold(n)];if(!R.pts[N]&&q.get('t')!=='flights'&&!(has(q.get('from'))&&(q.get('t')==='africa'||has(q.get('to')))))return loadMore().catch(()=>{})}).then(()=>{const q=new URLSearchParams(onPage?location.search:''),t=run[q.get('t')]?q.get('t'):'distance',L=towns(),g=(n,d)=>n&&(L.find(x=>fold(x.t)===fold(n))||L.find(x=>x.t===alias[fold(n)]))||L.find(x=>x.t===d);
  const f=q.get('from'),to=q.get('to');dA.set(g(t==='distance'&&f,'Circle, Accra'),1);dB.set(g(t==='distance'&&to,'Prampram'),1);gA.set(g(t==='fare'&&f,'Kumasi'),1);gB.set(g(t==='fare'&&to,'Accra Central'),1);aF.set(g(t==='africa'&&f,'Accra Central'),1);
  aT.set(t==='africa'&&to&&lands.find(x=>fold(x.t)===fold(to)||x.t===alias[fold(to)])||lands.find(x=>x.t==='Kenya'));
  const fl=t==='flights',h=n=>n&&(lairs().find(x=>fold(x.t)===fold(n))||lairs().find(x=>fold(x.s)===fold(n)&&x.s!=='Ghana'));fA.set(fl&&h(f)||air('Accra'),1);fB.set(fl&&h(to)||air('Kumasi'),1);setOut(null,7);if(fl&&day(q.get('out'))>=now()){$('#f-out').value=q.get('out');if(day(q.get('ret')))$('#f-ret').value=q.get('ret');else $('#f-back').value='1'}
