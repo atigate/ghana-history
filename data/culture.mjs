@@ -1,0 +1,118 @@
+// month: typical month(s); dates are set each year by traditional councils
+export const festivals = [
+ ['Akwasidae','Every six weeks','Kumasi','ashanti','Asante','Ancestors are honoured and the Asantehene sits in state at Manhyia Palace, with gold, drums, horns and hundreds of umbrellas. The easiest great festival to plan for, because it follows a 42-day cycle.',1,'Akwasidae Festival'],
+ ['Edina Buronya','First Thursday of January','Elmina','central','Fante of Elmina','A new year celebration that absorbed Dutch and Portuguese customs, with guns, white cloth and remembrance of family.',1,''],
+ ['Winneba Masquerade','1 January','Winneba','central','Efutu','Fancy-dress groups in masks and stilts compete to brass band music through the streets.',1,''],
+ ['Bugum (Fire Festival)','First month of the lunar calendar','Tamale, Yendi and Wa','northern','Dagomba, Gonja, Mamprusi, Wala','Night processions of burning torches mark the start of the Dagomba year. Dates move with the moon.',7,''],
+ ['Apoo','March or April','Techiman and Wenchi','bono-east','Bono','A week of cleansing when people may speak their minds openly to the powerful, sung in proverbs.',4,'Apoo festival'],
+ ['Kwahu Easter','Easter weekend','Obo, Mpraeso and Atibie','eastern','Kwahu and visitors','Homecoming parties, hiking and paragliding from Odweanoma ridge.',4,''],
+ ['Aboakyer','First Saturday of May','Winneba','central','Efutu','Two asafo companies race to catch a live bushbuck with their bare hands and bring it to the chief.',5,'Aboakyer festival'],
+ ['Ohum','June to July, and September to October','Kibi and Akuapem towns','eastern','Akyem and Akuapem','A thanksgiving for the Birim river and the new yam, observed after a quiet period without noise.',7,'Ohum Festival'],
+ ['Bakatue','First Tuesday of July','Elmina','central','Fante of Elmina','The opening of the Benya lagoon to fishing, with a royal procession and a regatta of decorated canoes.',7,'Bakatue Festival'],
+ ['PANAFEST and Emancipation Day','Late July to 1 August','Cape Coast, Elmina and Assin Manso','central','African world','Theatre, vigils and pilgrimage for Africans and the diaspora. Emancipation Day is marked every year, and the full PANAFEST every two years.',7,'Panafest'],
+ ['Asafotufiami','Last week of July to first weekend of August','Ada','greater-accra','Dangme of Ada','Warriors re-enact old battles with musketry beside the Volta estuary.',8,''],
+ ['Homowo','August, after planting rites in May','Accra, Teshie, La, Nungua and Tema','greater-accra','Ga','The name means "hooting at hunger". Chiefs sprinkle kpokpoi through the streets. A month-long ban on drumming comes first.',8,'Homowo'],
+ ['Chale Wote','August','Jamestown, Accra','greater-accra','Everyone','Street art, performance and music fill the oldest quarter of Accra.',8,'Chale Wote Street Art Festival'],
+ ['Fetu Afahye','First Saturday of September','Cape Coast','central','Fante of Oguaa','Seven asafo companies parade in full colour, with a bull sacrificed and streets full of brass bands.',9,'Fetu Afahye'],
+ ['Kundum','August to November, town by town','Axim, Takoradi and Nzema towns','western','Nzema and Ahanta','Harvest thanksgiving with drumming that moves along the coast from one town to the next.',9,'Kundum Festival'],
+ ['Asogli Yam Festival (Te Za)','September','Ho','volta','Ewe of Asogli','The new yam is presented and communities renew peace.',9,'Asogli Yam Festival'],
+ ['Odwira','September or October','Akropong, Amanokrom and Aburi','eastern','Akuapem','A week of purification, remembrance of the dead and a final royal durbar.',10,'Odwira festival'],
+ ['Ngmayem','Late October','Odumase and Somanya','eastern','Krobo','Millet harvest thanksgiving. Expect splendid beads.',10,''],
+ ['Hogbetsotso','First Saturday of November','Anloga','volta','Anlo Ewe','Remembers the escape from the tyrant King Agokoli of Notsie, when people walked backwards to hide their direction.',11,''],
+ ['Feok','December','Sandema','upper-east','Builsa','War dances recall the defeat of the slave raider Babatu.',12,''],
+ ['Kobine','September or October','Lawra','upper-west','Dagaaba','A harvest dance festival led by the gyil xylophone.',10,'Kobine Festival'],
+ ['Damba','Third month of the lunar calendar','Tamale, Yendi, Nalerigu, Damongo and Wa','northern','Dagomba, Mamprusi, Gonja, Nanumba, Wala','The greatest festival of the north, linked to the birth of the Prophet Muhammad and to royal history. Horsemen, smocks and dancing chiefs.',9,'Damba festival'],
+ ['Ankos and Detty December','December','Takoradi and Accra','western','Everyone','Masquerade parades fill Takoradi at Christmas while Accra hosts concerts and homecoming parties every night.',12,''],
+];
+export const foods = [
+ ['Fufu','Pounded cassava with plantain or cocoyam, served in light soup, groundnut soup or palm nut soup. Swallow, do not chew.','Akan regions','Fufu'],
+ ['Banku and tilapia','Fermented corn and cassava dough with grilled tilapia, raw pepper and sliced onions.','Ga, Dangme and Ewe coast','Banku tilapia'],
+ ['Waakye','Rice and beans cooked with sorghum leaves, piled with gari, spaghetti, shito, egg and wele. A breakfast institution.','Northern in origin, now everywhere','Waakye'],
+ ['Jollof rice','Rice cooked in spiced tomato stew. Ghanaians use fragrant long-grain rice and will defend it against Nigeria any day.','Everywhere','Jollof rice'],
+ ['Kenkey','Steamed fermented corn dough in corn husk (Ga) or plantain leaf (Fante), with fried fish and pepper.','Ga and Fante coast','Kenkey'],
+ ['Tuo zaafi','Soft millet or maize porridge with ayoyo leaf soup and stew. Everyone calls it TZ.','Northern Ghana','Tuo zaafi'],
+ ['Red red','Black-eyed beans stewed in palm oil with fried ripe plantain.','Everywhere','Red red'],
+ ['Kelewele','Ripe plantain cubes fried with ginger, chilli and spices, best bought at night with roasted groundnuts.','Accra and the south','Kelewele'],
+ ['Omo tuo','Rice balls in groundnut or palm nut soup, a favourite on Sundays.','Everywhere','Omo tuo'],
+ ['Groundnut soup','Rich peanut soup with chicken or goat, called nkatenkwan in Twi.','Everywhere','Groundnut soup'],
+ ['Shito','Dark pepper sauce with dried fish and shrimp. Boarding school students cannot live without it.','Ga in origin','Shito'],
+ ['Sobolo','Chilled hibiscus drink with ginger and spices, known as bissap elsewhere.','Everywhere','Sobolo'],
+];
+export const crafts = [
+ ['Kente','Handwoven strips of silk, cotton or rayon sewn into cloth. Asante kente comes from Bonwire and Ewe kente (agbamevo) from Agotime-Kpetoe and Agbozume. UNESCO listed the craft in 2024.','Kente cloth'],
+ ['Adinkra','Akan symbols that carry proverbs, stamped on cloth and seen on buildings, logos and jewellery. Gye Nyame, "except God", is the best known.','Adinkra symbols'],
+ ['Fugu (smock)','The handwoven striped shirt of the north, also called batakari. Nkrumah and his colleagues wore it to declare independence.','Ghanaian smock'],
+ ['Fantasy coffins','Carved coffins shaped like fish, cars, cocoa pods or phones, made by Ga carpenters in Teshie and Nungua.','Fantasy coffin'],
+ ['Krobo beads','Powdered glass beads fired in clay moulds, worn at Dipo, weddings and festivals.','Krobo beads making'],
+ ['Shea butter','Women across the north turn the nuts of the wild shea tree into butter for cooking and skin.','Shea butter'],
+];
+export const music = [
+ ['Highlife','Guitar and brass dance music born on the coast in the late 1800s. E. T. Mensah, Nana Ampadu, Ebo Taylor and Daddy Lumba are among its giants. On UNESCO\'s list since December 2025.','Highlife band Ghana'],
+ ['Hiplife','Rap in Twi, Ga and pidgin over highlife and hip hop, led in the 1990s by Reggie Rockstone.',''],
+ ['Adowa','A graceful Akan dance in which every hand movement says something, often seen at funerals.','Adowa dance'],
+ ['Agbadza','The Ewe dance everybody knows, danced with bent back and winged arms.','Agbadza'],
+ ['Kpanlogo','A Ga youth dance from 1960s Accra that travelled around the world with its drum.',''],
+ ['Fontomfrom','Great royal drums that speak proverbs for Akan chiefs.','Fontomfrom'],
+];
+export const everyday = [
+ ['Trotros','Shared minibuses with a mate calling the route. Passengers use hand signs: in Accra a circling finger asks for Circle, and a pointing finger asks for Accra Central.','Tro tro Accra'],
+ ['Slogans on everything','"Sea Never Dry", "Still, Nyame Ye" and "Observers Are Worried" ride on buses, taxis and canoes.',''],
+ ['Chop bars','Open kitchens serving fufu, banku and soup. Wash your right hand at the table and eat with it.','Ghana chop bar'],
+ ['MoMo kiosks','Yellow, red and blue umbrellas where you deposit, withdraw and send mobile money.','Ghana mobile money kiosk'],
+ ['Funeral posters','Large printed portraits headed "Call to Glory" or "What a Shock". Saturday funerals in black and red, or black and white for a long life, are great social gatherings.',''],
+ ['Traffic hawkers','Plantain chips, water sachets, phone chargers, puppies and world maps, all sold between car lanes.',''],
+ ['God in business','"Blood of Jesus Fashion", "Insha Allah Cold Store" and "Clap for Jesus Hair Clinic". Shop names are declarations of faith.',''],
+ ['Pure water','Drinking water in half-litre sachets. Bite the corner and drink.',''],
+ ['Friday wear and Sunday white','African print on Fridays, white for church, naming ceremonies and thanksgiving.',''],
+ ['Football everywhere','Barefoot games on red earth, viewing centres on European nights and arguments that last all week.',''],
+ ['Oware and draughts','Older men under trees, slapping down moves with commentary.','Oware'],
+ ['Greetings first','You greet before you ask for anything, from right to left, with the right hand. Skipping it is rude.',''],
+];
+export const religions = [
+ ['Christianity','71.3% of the population','Pentecostal and charismatic, Protestant, Catholic and other churches. The Navrongo and Cape Coast cathedrals and the old mission towns of Akropong, Keta and Abetifi tell its story.'],
+ ['Islam','19.9%','Strongest in the north and in zongo communities countrywide. The Hudhud and earthen mosques of the north-west are centuries old. Sheikh Osmanu Nuhu Sharubutu is the National Chief Imam.'],
+ ['Traditional religion','3.2%','A supreme God, known as Nyame, Mawu or Naawuni, approached through ancestors, shrines and deities. Its festivals and taboos still shape daily life for people of all faiths.'],
+ ['No religion and others','About 5.6%','Includes people of no religion, Hindus, Buddhists, Baha\'i, Rastafari and others.'],
+];
+export const peoples = [
+ ['Akan','45.7%','Asante, Fante, Akuapem, Akyem, Bono, Kwahu, Ahanta, Nzema and others. Most trace inheritance through the mother.'],
+ ['Mole-Dagbani','18.5%','Dagomba, Mamprusi, Dagaaba, Nanumba, Frafra and related peoples of the north.'],
+ ['Ewe','12.8%','The Volta Region and across the border in Togo and Benin.'],
+ ['Ga-Dangme','7.1%','Accra, Tema, Ada, Krobo and the Shai plains.'],
+ ['Gurma','6.4%','Konkomba, Bimoba, Bassari and others in the north-east.'],
+ ['Guan','3.2%','Gonja, Nchumuru, Krachi, Nkonya, Efutu, Larteh. Thought to be among the earliest inhabitants.'],
+ ['Grusi','2.7%','Kassena, Sissala, Vagla and related communities.'],
+ ['Mande and others','About 3.6%','Bissa, Wangara and smaller groups.'],
+];
+export const phrases = [
+ ['Welcome','Akwaaba','Woezɔ','Oobakɛ','Maraaba'],
+ ['Good morning','Maakye','Ŋdi','Ojekoo','Dasiba'],
+ ['How are you?','Ɛte sɛn?','Efɔ̃a?','Te oyɔɔ tɛŋŋ?','A gbihira?'],
+ ['Thank you','Medaase','Akpe','Oyiwaladɔŋŋ','Mpagiya'],
+];
+export const dayNames = [
+ ['Sunday','Kwasi','Akosua'],['Monday','Kwadwo (Kojo)','Adwoa'],['Tuesday','Kwabena','Abena'],['Wednesday','Kwaku','Akua'],['Thursday','Yaw','Yaa'],['Friday','Kofi','Afua (Efua)'],['Saturday','Kwame','Ama'],
+];
+// name | region | photo key | text
+export const cities = [
+ ['Accra','greater-accra','Accra','National capital since 1877 as the seat of the Gold Coast, and the centre of government, business, media and nightlife.'],
+ ['Kumasi','ashanti','Kumasi','The garden city, seat of the Asantehene and the second largest city, built around the vast Kejetia market.'],
+ ['Tamale','northern','Tamale, Ghana','Capital of the north, known for smocks, motorbikes, mosques and a lively contemporary art scene.'],
+ ['Sekondi-Takoradi','western','Sekondi-Takoradi','The twin oil and harbour city of the west, famous for its Christmas masquerades.'],
+ ['Cape Coast','central','Cape Coast','Oguaa, the first colonial capital, a town of crabs, castles and great schools.'],
+ ['Tema','greater-accra','Tema','A planned industrial city and Ghana\'s largest port, opened in 1962. The Greenwich meridian passes through it.'],
+ ['Koforidua','eastern','Koforidua','Capital of the Eastern Region, with a famous bead market on Thursdays.'],
+ ['Ho','volta','Ho, Ghana','Capital of the Volta Region, set between hills, and home of the Asogli Yam Festival.'],
+ ['Sunyani','bono','Sunyani','Capital of Bono, regularly praised for its clean streets.'],
+ ['Techiman','bono-east','techiman','Capital of Bono East and one of the great food trading towns of West Africa.'],
+ ['Bolgatanga','upper-east','Bolgatanga','Capital of the Upper East, the town of straw baskets and leather.'],
+ ['Wa','upper-west','Wa, Ghana','Capital of the Upper West, where the Wa Naa\'s mud-brick palace stands in the centre of town.'],
+ ['Goaso','ahafo','Goaso','Capital of Ahafo, in the cocoa and timber belt.'],
+ ['Damongo','savannah','Damongo','Capital of Savannah and the gateway to Mole National Park.'],
+ ['Nalerigu','north-east','Nalerigu','Capital of the North East and seat of the Nayiri of Mamprugu.'],
+ ['Dambai','oti','Dambai','Capital of Oti, a lakeside ferry town on the Volta.'],
+ ['Sefwi Wiawso','western-north','sefwi','Capital of Western North, a hill town at the heart of the cocoa country.'],
+ ['Obuasi','ashanti','Obuasi','The gold town, where industrial mining began in the 1890s.'],
+ ['Elmina','central','Elmina','Edina, where Europe and Ghana first built together in 1482, and still a great fishing harbour.'],
+ ['Winneba','central','Winneba','Simpa, a university town of masquerades and the deer hunt.'],
+];
