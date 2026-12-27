@@ -249,3 +249,11 @@ fs.writeFileSync(OUT+'/.nojekyll','');
 fs.writeFileSync(OUT+'/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#0a5d49" d="M0 0h48v48H0z"/><path fill="#fff" d="m24 6 5.300 12.200 13.200 1.200-10 8.800 3 13L24 34.300 12.500 41.200l3-13-10-8.800 13.200-1.200z"/></svg>');
 if(cfg.url){const u=cfg.url.replace(/\/$/,'');fs.writeFileSync(OUT+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p=>!/^(404|search)/.test(p)).map(p=>`<url><loc>${u}/${p==='index.html'?'':p}</loc></url>`).join('')}</urlset>`);fs.writeFileSync(OUT+'/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${u}/sitemap.xml\n`)}
 console.log(`Built ${pages.length} pages, ${places.length} places, ${idx.length} search entries, ${used.size} photos, ${[...used.values()].filter(i=>!local(i)).length} still loading from Wikimedia.`);
+
+/* ---------- version tags: browsers fetch new styles and scripts as soon as they change ---------- */
+{const names=['style.css','app.js','tools.js','travel.js','roads.js','search-index.js'],v={};
+ const tag=t=>{let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+ v['roads.js']=tag(fs.readFileSync(OUT+'/roads.js','utf8'));
+ fs.writeFileSync(OUT+'/tools.js',fs.readFileSync(OUT+'/tools.js','utf8').replace("'roads.js'",`'roads.js?v=${v['roads.js']}'`));
+ for(const n of names)v[n]??=tag(fs.readFileSync(`${OUT}/${n}`,'utf8'));
+ for(const p of pages){const f=path.join(OUT,p);fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/(href|src)="((?:\.\.\/)*)(style\.css|app\.js|tools\.js|travel\.js|search-index\.js)"/g,(_,a,r,n)=>`${a}="${r}${n}?v=${v[n]}"`))}}
