@@ -81,14 +81,39 @@ const act=(t,onclick,c='btn line')=>el('button',{className:c,type:'button',textC
 const svg=(a,b,way=[])=>{const p=R.pts[a],q=R.pts[b],X=n=>(n+3.35)*Math.cos(7.9*Math.PI/180)*100,Y=n=>(11.3-n)*100,x1=X(p[2]),y1=Y(p[1]),x2=X(q[2]),y2=Y(q[1]);const d=el('div');const span=Math.max(Math.abs(x1-x2),Math.abs(y1-y2)),z=span<60?Math.max(110,span*3.4):0,vb=z?`${(x1+x2)/2-z/2} ${(y1+y2)/2-z/2} ${z} ${z}`:'0 0 452 660',k=z?z/452:1;
  d.innerHTML=`<svg viewBox="${vb}" role="img" aria-label="Map showing the two ends of the trip"><path class="land" d="${T.land}" style="stroke-width:${2*k}"/><path class="wat" d="${T.lake}"/><path class="trk" style="stroke-width:${6*k};stroke-dasharray:${1*k} ${12*k}" d="M${x1} ${y1}${way.map(w=>`L${X(R.pts[w.k][2]).toFixed(1)} ${Y(R.pts[w.k][1]).toFixed(1)}`).join('')}L${x2} ${y2}"/><circle class="dot" style="stroke-width:${4*k}" cx="${x1}" cy="${y1}" r="${11*k}"/><circle class="dot" style="stroke-width:${4*k}" cx="${x2}" cy="${y2}" r="${11*k}"/></svg>`;return d.firstChild};
 const missing=(o,...ps)=>{const p=ps.find(x=>x.v===null);if(!p)return false;o.replaceChildren(el('p',{className:'opt',textContent:p.text.trim()?`We do not have “${p.text.trim()}” in our list. ${[aT,fA,fB].includes(p)?'This covers Ghana and the other African countries. Try the country name.':'Try the nearest town.'}`:'Choose both ends of the trip.'}));return true};
-const stops=(from,to,km,way)=>{const gap=km/9,pick=[];for(const x of way)if(x.a>=(pick.length?pick.at(-1).a:0)+gap&&x.a<=km-gap*.6)pick.push(x);if(!pick.length)return'';
+const picks=(km,way)=>{const gap=km/9,pick=[];for(const x of way)if(x.a>=(pick.length?pick.at(-1).a:0)+gap&&x.a<=km-gap*.6)pick.push(x);return pick};
+const stops=(from,to,km,way)=>{const pick=picks(km,way);if(!pick.length)return'';
  return el('div',{className:'opt'},el('h3',{textContent:'The way there'}),el('ol',{className:'way'},...[[from,0],...pick.map(x=>[x.t,x.a]),[to,km]].map(([t,k])=>el('li',{},el('b',{textContent:t}),el('span',{textContent:k?`${kms(k)} km`:'Start'})))))};
+/* live map: Leaflet is served from this site, map pictures come from OpenStreetMap and the road line from OSRM. If either is unreachable the simple drawing or a dashed line takes over. */
+let leaf;const leaflet=()=>leaf||=new Promise((ok,no)=>{const c=el('link',{rel:'stylesheet',href:root+'leaflet/leaflet.css'}),s=el('script',{src:root+'leaflet/leaflet.js'});let n=0;const f=()=>++n===2&&ok(window.L);c.onload=s.onload=f;c.onerror=s.onerror=()=>{leaf=null;no()};document.head.append(c,s)});
+const unpack=t=>{const o=[];let i=0,a=0,b=0;const next=()=>{let c,k=0,v=0;do{c=t.charCodeAt(i++)-63;v|=(c&31)<<k;k+=5}while(c>=32);return v&1?~(v>>1):v>>1};while(i<t.length){a+=next();b+=next();o.push([a/1e5,b/1e5])}return o};
+const roadLine={};const getLine=(p,q)=>roadLine[[p,q]]||=fetch(`https://router.project-osrm.org/route/v1/driving/${p[2]},${p[1]};${q[2]},${q[1]}?overview=full&geometries=polyline`,{signal:AbortSignal.timeout(12000)}).then(x=>x.json()).then(x=>{if(x.code!=='Ok')throw 0;return unpack(x.routes[0].geometry)}).catch(e=>{delete roadLine[[p,q]];throw e});
+const live={box:null,map:null,layer:null,turn:0,all:null};
+const fit=()=>live.map&&live.all&&live.map.fitBounds(live.all,{paddingTopLeft:[46,62],paddingBottomRight:[46,72],maxZoom:15,animate:false});
+function liveMap(a,b,way,km){const t=++live.turn,p=R.pts[a],q=R.pts[b];
+ if(!live.box){live.box=el('div',{className:'live'});live.view=el('div',{className:'livemap'});live.note=el('p',{className:'hint'});live.box.append(live.view,el('div',{className:'livebar'},live.note,el('button',{type:'button',className:'swap',textContent:'Show whole trip',onclick:fit})));live.box.setAttribute('aria-live','off')}
+ live.view.setAttribute('role','region');live.view.setAttribute('aria-label',`Map from ${p[0]} to ${q[0]}`);live.note.textContent='Loading the map…';
+ const plain=()=>{if(t!==live.turn)return;live.map?.remove();live.map=null;live.view.replaceChildren(svg(a,b,way));live.note.textContent='The live map could not load, so this is a simple drawing. Check your connection.'};
+ leaflet().then(L=>{if(t!==live.turn)return;
+  if(!live.map){live.view.replaceChildren();const m=live.map=L.map(live.view,{scrollWheelZoom:false});m.attributionControl.setPrefix(false);
+   let good=0,bad=0;L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, route by OSRM'}).on('tileload',()=>good++).on('tileerror',()=>{if(++bad>=4&&!good)live.fail?.()}).addTo(m);
+   L.control.scale({imperial:false}).addTo(m);m.on('click focus',()=>m.scrollWheelZoom.enable());m.on('blur mouseout',()=>m.scrollWheelZoom.disable());live.layer=L.layerGroup().addTo(m);
+   new ResizeObserver(()=>{if(live.map===m&&live.view.offsetWidth){m.invalidateSize();if(live.fresh)fit()}}).observe(live.view);m.on('dragstart zoomstart',e=>{if(e.type==='dragstart')live.fresh=false})}
+  live.fail=plain;live.fresh=true;const G=live.layer;G.clearLayers();const A=[p[1],p[2]],B=[q[1],q[2]],mid=picks(km,way);
+  const pin=(at,k,name,side)=>L.marker(at,{icon:L.divIcon({className:'pin '+k,iconSize:[22,22]}),title:name,alt:name,keyboard:false,zIndexOffset:500}).bindTooltip(el('span',{},el('b',{textContent:k==='from'?'From ':'To '}),name),{permanent:true,direction:side,offset:[0,side==='top'?-12:12],className:'pintip'}).addTo(G);
+  const north=A[0]>=B[0];pin(A,'from',p[0],north?'top':'bottom');pin(B,'to',q[0],north?'bottom':'top');
+  for(const w of mid){const x=R.pts[w.k];L.circleMarker([x[1],x[2]],{radius:6,color:'#fff',weight:2,fillColor:'#0a5d49',fillOpacity:1}).bindTooltip(`${x[0]}, ${kms(w.a)} km`).addTo(G)}
+  const guess=L.polyline([A,...mid.map(w=>R.pts[w.k].slice(1,3)),B],{color:'#c93a1c',weight:4,dashArray:'2 10'}).addTo(G);live.all=L.latLngBounds([A,B]);live.map.invalidateSize();fit();live.note.textContent='Finding the road…';
+  getLine(p,q).then(line=>{if(t!==live.turn||!live.map)return;guess.remove();L.polyline(line,{color:'#fff',weight:9,opacity:.9}).addTo(G).bringToBack();const l=L.polyline(line,{color:'#c93a1c',weight:5}).addTo(G);
+   for(const[e,f]of[[A,line[0]],[line.at(-1),B]])L.polyline([e,f],{color:'#c93a1c',weight:4,dashArray:'2 9'}).addTo(G);G.eachLayer(x=>x.options.radius&&x.bringToFront());live.all=l.getBounds().extend(A).extend(B);if(live.fresh)fit();live.note.textContent='Drag to move. Use + and − to zoom.'},
+   ()=>{if(t===live.turn&&live.map)live.note.textContent='The exact road could not load, so the dashed line only joins the places. Drag to move, + and − to zoom.'})
+ }).catch(plain);return live.box}
 /* distance */
 const dA=picker('d-from',towns,distance),dB=picker('d-to',towns,distance);
 function distance(){const o=$('#d-out');if(missing(o,dA,dB))return;const a=dA.v,b=dB.v,{km,h}=road(a,b),p=R.pts[a],q=R.pts[b];
  if(a===b)return o.replaceChildren(el('p',{className:'opt',textContent:'Both ends are the same place. Choose a different one.'}));
  const way=along(a,b),off=[p,q].filter(x=>x[5]).map(x=>`${x[0]} is about ${x[5]} km beyond the nearest mapped road, so add that part.`);
- o.replaceChildren(el('div',{className:'two-up'},big(`${p[0]} to ${q[0]}`,`${kms(km)} km`,`About ${hrs(h*1.15)} to ${hrs(h*1.6)} by car, depending on traffic and the road.`),svg(a,b,way)),
+ o.replaceChildren(big(`${p[0]} to ${q[0]}`,`${kms(km)} km`,`About ${hrs(h*1.15)} to ${hrs(h*1.6)} by car, depending on traffic and the road.`),liveMap(a,b,way,km),
   ...off.map(t=>el('p',{className:'opt',textContent:t})),stops(p[0],q[0],km,way),el('p',{className:'hint',textContent:`By road. That is ${kms(km*2)} km there and back.`}),
   el('div',{className:'acts'},act('What will it cost?',()=>{gA.set(dA.item,1);gB.set(dB.item,1);tab('fare',true);cost()},'btn')));keep('distance',{from:p[0],to:q[0]})}
 /* fares in Ghana */
