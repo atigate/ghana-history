@@ -41,7 +41,7 @@ const span=(a,b)=>money(a)===money(b)?money(a):`${money(a)} to ${money(b)}`;
 const hrs=h=>{const m=Math.max(5,Math.round(h*60/5)*5);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
 const kms=k=>k<10?k.toFixed(1):Math.round(k).toLocaleString('en-GB');
 const cap=s=>s.replace(/(^|-)(\w)/g,(_,a,b)=>(a?' ':'')+b.toUpperCase());
-let loading;const load=()=>loading||=new Promise((ok,no)=>{if(R)return ok();const s=el('script',{src:root+'roads.js'});s.onload=()=>{R=window.ROADS;ok()};s.onerror=()=>{loading=null;no()};document.head.append(s)});
+let loading;const load=()=>loading||=new Promise((ok,no)=>{if(R)return ok();const s=el('script',{src:root+'roads.js?v=1kwtu0z'});s.onload=()=>{R=window.ROADS;ok()};s.onerror=()=>{loading=null;no()};document.head.append(s)});
 const towns=()=>R.pts.map((p,i)=>({v:i,t:p[0],s:p[4]==='p'?'Place to visit':cap(p[3])}));
 const lands=T.africa.map((c,i)=>({v:i,t:c.c,s:c.city}));
 const alias={'circle':'Circle, Accra','kwame nkrumah circle':'Circle, Accra','accra':'Accra Central','airport':'Accra International Airport','kotoka':'Accra International Airport','takoradi':'Sekondi-Takoradi','sekondi':'Sekondi-Takoradi','ivory coast':"Côte d'Ivoire",'drc':'Congo, Democratic Republic','swaziland':'Eswatini','asankrangwa':'Asankragua'};
