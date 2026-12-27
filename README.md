@@ -62,8 +62,8 @@ node build.mjs
 
 ## Travel calculators
 
-`tools.html` and the home page share one calculator with three tabs: distance, fares in Ghana, and Ghana to Africa.
+`tools.html` and the home page share one calculator with four tabs: distance, fares in Ghana, flights, and Ghana to Africa. Results stay on the site: do not add buttons that send people to outside price or map pages.
 
-- **Prices** are in `data/travel.mjs`: exchange rates, fuel, coach fares, domestic flights, and flights and visas for 53 countries. Fuel changes twice a month and fares a few times a year. Edit the file, change `checked`, then run `node build.mjs`.
+- **Prices** are in `data/travel.mjs`: exchange rates, fuel, coach fares, and yearly flight ranges and visas for 53 countries. Flight prices by month, airline and weekly service are in `data/flights.json` (US dollars, from Accra). Fuel changes twice a month and fares a few times a year. Edit the file, change `checked`, then run `node build.mjs`.
 - **Distances** are in `data/roads.json`: 437 towns, suburbs and places, worked out once in December 2026 with OSRM on OpenStreetMap roads. Visitors' browsers never call a map service. A new place in `data/places.txt` will not appear in the calculators until this file is worked out again.
 - **The sums** are at the top of `src/tools.js`. Trotro, ride-hailing and unlisted coach fares are per-kilometre estimates and are labelled that way on the page.

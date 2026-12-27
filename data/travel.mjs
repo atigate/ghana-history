@@ -1,4 +1,5 @@
 // Prices behind the travel calculators. Update these figures, then run: node build.mjs
+// Flight prices by month and airline are in data/flights.json.
 // Sources are listed on the calculators page (build.mjs, "tools.html").
 export const travel={
  checked:'27 December 2026',
@@ -10,8 +11,6 @@ export const travel={
  coach:{
   Accra:{Kumasi:[125,150],'Sekondi-Takoradi':[110,140],'Cape Coast':[110,140],Tamale:[245,360],Ho:[75,75],Aflao:[85,85],Bolgatanga:[260,410],Wa:[275,275],Techiman:[170,200],Sunyani:[170,200],Bekwai:[170,170],Hamile:[450,450],Bawku:[340,430],Navrongo:[420,420],Paga:[420,420],Garu:[350,350],Wenchi:[180,180],'Dormaa Ahenkro':[220,220],Sampa:[230,230],Drobo:[180,220],Kintampo:[220,220],Nkoranza:[210,210],Juaboso:[220,220],Goaso:[200,200],'Dunkwa-on-Offin':[160,190],Mampong:[170,170],Obuasi:[180,180],Tarkwa:[150,150],Enchi:[190,190],Asankragua:[180,180],'Wassa-Akropong':[200,200]},
   Kumasi:{'Sekondi-Takoradi':[145,145],Tamale:[145,210],Wa:[190,240]}},
- // one-way fares from Accra in cedis, [ordinary lowest seen, Christmas peak seen]; seen:false means our estimate
- air:{Kumasi:{f:[1140,1690],seen:true},Tamale:{f:[1310,2280],seen:true},'Sekondi-Takoradi':{f:[1250,2590],seen:true},Sunyani:{f:[1200,2300],seen:false}},
  // return flights from Accra in US dollars; seen:false means our estimate from distance
  africa:[
   {"c": "Algeria", "city": "Algiers", "a": "ALG", "km": 3474, "f": [720, 1270], "seen": false, "v": "visa", "days": 0, "vc": 100},
