@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atigate.github.io/ghana-history/sitemap.xml
