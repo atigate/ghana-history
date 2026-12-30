@@ -176,3 +176,7 @@ details.more{border:1px solid var(--line);border-radius:14px;padding:12px 16px}d
 .livemap .leaflet-bar a{width:40px;height:40px;line-height:40px;color:var(--ink)}
 @media(max-width:560px){.livemap{height:340px}.livebar{flex-wrap:wrap}}
 .opts>p{margin:0;padding:10px 14px 4px;font-size:14px;color:var(--soft)}
+
+/* bloggers */
+#bloggers .btn[aria-expanded]::after{content:"+";margin-left:10px;font-weight:700}#bloggers .btn[aria-expanded=true]::after{content:"\2212"}
+.pickcat{margin:26px 0 12px}.chips [aria-expanded=true]{background:var(--green);border-color:var(--green);color:#fff}.bloglist h3{margin:4px 0 14px}.bloglist li:target{border-color:var(--green)}

@@ -39,3 +39,11 @@ const af=$('#addform');if(af){af.onsubmit=async e=>{e.preventDefault();const d=O
  else if(em){location.href=`mailto:${em}?subject=${encodeURIComponent('New listing: '+d.name)}&body=${encodeURIComponent(t)}`;o.textContent='Your email app should open with the listing filled in. Press send there.'}
  else{let c=false;try{await navigator.clipboard.writeText(t);c=true}catch{}o.textContent='Online submission is not open yet, so nothing was sent.'+(c?' Your listing was copied so you can keep it.':' Please keep a copy of your listing.')}}catch{o.textContent='That did not go through. Please check your connection and try again.'}}}
 })();
+
+// buttons that open a panel: [data-open] shows or hides one, [data-one] shows one of a group at a time
+{const panel=b=>document.getElementById(b.dataset.open||b.dataset.one),set=(b,on)=>{panel(b).hidden=!on;b.setAttribute('aria-expanded',on)};
+ const open=[...document.querySelectorAll('[data-open]')],one=[...document.querySelectorAll('[data-one]')];
+ open.forEach(b=>b.onclick=()=>{const on=panel(b).hidden;set(b,on);if(!on)one.filter(x=>panel(b).contains(x)).forEach(x=>set(x,false))});
+ one.forEach(b=>b.onclick=()=>{const on=panel(b).hidden;one.filter(x=>x.parentNode===b.parentNode).forEach(x=>set(x,false));set(b,on)});
+ const go=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;const need=[...open,...one].filter(b=>panel(b).contains(t)&&panel(b).hidden);need.forEach(b=>b.click());if(need.length)t.scrollIntoView({block:'center'})};
+ if(open.length){go();addEventListener('hashchange',go)}}
