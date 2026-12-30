@@ -7,9 +7,9 @@ export {sources,read};
 const at=f=>new URL('./'+f,import.meta.url),cite=t=>t.replace(/\[\^([\d,]+)\]/g,(_,n)=>'[^'+n.split(',').map(x=>'s'+x).join(',')+']');
 export const photos=JSON.parse(fs.readFileSync(at('photos.json'),'utf8'));
 const pair=t=>{const i=t.indexOf('|');return[t.slice(0,i).trim(),t.slice(i+1).trim()]};
-function parse(text){
+export function parse(text){
  const[top,...rest]=text.trim().split(/\n---\n/),lines=top.split('\n'),[slug,name]=pair(lines[0].replace(/^# /,'')),a={slug,name,facts:[],lead:[],sections:[]};
- for(const l of lines.slice(1).filter(Boolean)){const m=l.match(/^(full|alt|photo|cap|note|fact): (.+)$/);if(!m)throw Error(slug+': cannot read "'+l+'"');
+ for(const l of lines.slice(1).filter(Boolean)){const m=l.match(/^(full|alt|photo|face|cap|note|fact): (.+)$/);if(!m)throw Error(slug+': cannot read "'+l+'"');
   if(m[1]==='fact')a.facts.push(pair(m[2]));else a[m[1]==='photo'?'portrait':m[1]]=m[2].trim()}
  let s=null;
  for(const l of rest.join('\n---\n').split('\n').map(x=>x.trim()).filter(Boolean)){
