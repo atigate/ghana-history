@@ -4,7 +4,7 @@ import cfg from './site.config.mjs';
 import {regions} from './data/regions.mjs';import {eras,leaders} from './data/history.mjs';
 import * as C from './data/culture.mjs';import {people} from './data/people.mjs';
 import {sections,schools,films,africa} from './data/directory.mjs';import * as G from './data/government.mjs';import {travel} from './data/travel.mjs';
-import {bloggers} from './data/bloggers.mjs';import * as P from './data/presidents/index.mjs';import * as A from './data/about.mjs';
+import {bloggers} from './data/bloggers.mjs';import * as P from './data/presidents/index.mjs';import * as PP from './data/people-articles/index.mjs';import * as A from './data/about.mjs';
 const J=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const media=J('data/media.json'),districts=J('data/districts.json'),map=J('data/map.json'),listings=J('data/listings.json');
 // photos saved by tools/get-photos.py; anything not saved falls back to its Wikimedia address
@@ -51,7 +51,7 @@ const CHECK=/^(directory\/|schools\.html|travel\.html|movies\.html)/;
 const navs=[['history.html','History'],['regions.html','Regions'],['places.html','Places'],['culture.html','Culture'],['people.html','People'],['government.html','Government'],['directory.html','Directory'],['africa.html','Africa'],['travel.html','Travel'],['tools.html','Calculators']];
 const searchForm=(root,id,ph='Search a place, festival, school or assembly')=>`<form class="search" action="${root}search.html" role="search"><label class="sr" for="${id}">Search the guide</label><input id="${id}" name="q" type="search" placeholder="${ph}" autocomplete="off"><button>Search</button><div class="sug" hidden></div></form>`;
 // The kente strip is the site's signature: above the footer on every page, never under the menu, and upright beside the country's leaders and notable people. Do not remove.
-const SIDE=/^(government|presidents|people)\.html$|^presidents\//;
+const SIDE=/^(government|presidents|people)\.html$|^(presidents|people)\//;
 function page(file,{title,desc,h1,lead,crumbs=[],body,head,top='',type='Page',find='',ld,noindex,photo,photoName}){
  const depth=file.split('/').length-1,root='../'.repeat(depth);const cur=navs.find(n=>n[0]===(crumbs[0]?.[0]||file))?.[0];
  const canon=cfg.url?`<link rel="canonical" href="${cfg.url.replace(/\/$/,'')}/${file==='index.html'?'':file}">`:'';
@@ -78,6 +78,9 @@ const hero=pic('hero');
 const love=['Yeji Port','Lake Bosomtwe','Nzulezo Stilt Village','Paga Crocodile Pond','Assin Manso Slave River','Sirigu Painted Houses','Ada Foah','Tongo Hills and Tengzug'].map(byName);
 const monthName=['','January','February','March','April','May','June','July','August','September','October','November','December'];
 const fcard=(f)=>`<article class="card" data-m="${f[6]}">${ph(pic(f[7])||pic('f:'+f[0]),f[0]+' festival')}<h3><a href="festivals.html#${slug(f[0])}">${esc(f[0])}</a></h3><div class="meta">${esc(f[1])}, ${esc(f[2])}</div><p>${esc(f[5].split('. ')[0].replace(/\.$/,''))}.</p></article>`;
+// each person on the People page has an article: leaders of the country in presidents/, everyone else in people/
+const bio=p=>{const s=slug(p[0]),l=P.articles.find(a=>a.slug===s),a=l||PP.articles.find(a=>a.slug===s);if(!a)throw Error('no article for '+p[0]);
+ const S=l?P:PP,k=a.portrait,i=k&&(k.startsWith('x:')?S.photos[k.slice(2)]:S.photos[k]||media[k]?.img);return{url:(l?'presidents/':'people/')+s+'.html',img:i||pic(p[4]),alt:a.note?a.cap:p[0],leader:!!l}};
 const faces=['Kwame Nkrumah','Yaa Asantewaa','Kofi Annan','Ama Ata Aidoo','Azumah Nelson','Tetteh Quarshie','Naana Jane Opoku-Agyemang','Black Sherif'].map(n=>people.find(p=>p[0]===n));
 page('index.html',{title:'Ghana History: places, culture, people and regions of Ghana',desc:'A guide to the history of Ghana, its 16 regions and 261 assemblies, parks, waterfalls, beaches, castles, festivals, food, schools and notable people.',
  ld:{'@context':'https://schema.org','@type':'WebSite',name:cfg.name,inLanguage:'en-GH',...(cfg.url?{url:cfg.url}:{})},
@@ -88,7 +91,7 @@ page('index.html',{title:'Ghana History: places, culture, people and regions of 
  +`<section class="band green"><div class="wrap"><div class="sec"><div><h2>From gold kingdoms to a black star</h2><p class="lead">Six dates that explain the country.</p></div><a class="btn" href="history.html">Read the full history</a></div><ul class="steps">${[['1482','The Portuguese build Elmina Castle.'],['1701','Asante defeats Denkyira and rises to power.'],['1900','Yaa Asantewaa defends the Golden Stool.'],['1957','Independence at midnight on 6 March.'],['1992','Voters approve the constitution of the Fourth Republic.'],['2027','Ghana turns seventy on 6 March.']].map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ul></div></section>`
  +band('Places Ghanaians and the diaspora love',`<div class="grid">${love.map(p=>placeCard(p)).join('')}</div>`)
  +`<section class="band mist"><div class="wrap"><div class="sec"><div><h2>Festivals coming up</h2><p>Next Akwasidae in Kumasi: <b class="akw">every six weeks on a Sunday</b>, calculated from the 42-day cycle.</p></div><a class="btn" href="festivals.html">Festival calendar</a></div><div class="grid" id="nextfest">${C.festivals.map(fcard).join('')}</div></div></section>`
- +band('People who shaped the story',`<div class="faces">${faces.map(p=>`<article class="card">${ph(pic(p[4]),p[0])}<h3><a href="people.html#${slug(p[0])}">${esc(p[0])}</a></h3></article>`).join('')}</div>`)
+ +band('People who shaped the story',`<div class="faces">${faces.map(p=>`<article class="card">${ph(bio(p).img,bio(p).alt)}<h3><a href="${bio(p).url}">${esc(p[0])}</a></h3></article>`).join('')}</div>`)
  +`<section class="band red"><div class="wrap day"><div><h2>What is your Ghanaian day name?</h2><p class="lead" style="margin-top:14px">Akan families name a child after the day of birth. Enter yours.</p><form id="dayform"><label for="dob">Date of birth<input class="field" type="date" id="dob" required></label><button class="btn">Show my name</button></form></div><output id="dayout" for="dob">Kwame means a boy born on Saturday. Ama is a girl born on Saturday.</output></div></section>`
  +`<section class="band"><div class="wrap"><div class="sec"><div><h2>Everyday Ghana directory</h2><p>Hospitals, schools, banks, markets, media, hotels and more.</p></div>${OPEN?'<a class="btn line" href="add-listing.html">Add a listing</a>':''}</div><div class="linkgrid">${dirLinks()}</div></div></section>`
  +band('Beyond Ghana',`<div class="grid">${['Ouidah','Lalibela','Victoria Falls','Stone Town'].map(k=>africa.find(a=>a[3]===k)).map(a=>`<article class="card">${ph(pic(a[3]),a[0])}<h3><a href="africa.html#${slug(a[0])}">${esc(a[0])}</a></h3><div class="meta">${esc(a[1])}</div><p>${esc(a[4])}</p>${tripTo(a[1])}</article>`).join('')}</div>`,'mist')});
@@ -121,29 +124,34 @@ page('history.html',{title:'History of Ghana',lead:'From early farming villages 
  body:`<div class="band"><div class="wrap"><nav class="toc" aria-label="Periods">${eras.map(e=>`<a href="#${e.id}">${e.title}</a>`).join('')}</nav>${eras.map(e=>`<section class="era" id="${e.id}"><header><span>${e.when}</span><h2>${e.title}</h2><p>${esc(e.lead)}</p></header><ul class="tl">${e.items.map(i=>`<li><b>${esc(i[0])}</b><div>${esc(i[1])}</div></li>`).join('')}</ul></section>`).join('')}</div></div>`
  +band('National symbols',`<div class="grid">${[['The flag','Red for the blood of those who fought for independence, gold for mineral wealth, green for forests and farms, and a black star for African freedom. Designed by Theodosia Okoh.'],['The anthem','God Bless Our Homeland Ghana, with music by Philip Gbeho.'],['The coat of arms','Two golden eagles, a sword, a castle, a cocoa tree, a gold mine and the motto Freedom and Justice.'],['The Golden Stool','Sika Dwa Kofi, the soul of the Asante nation. Nobody sits on it, and it never touches the ground.']].map(x=>`<div><h3>${x[0]}</h3><p style="margin-top:8px">${esc(x[1])}</p></div>`).join('')}</div>`,'gold')});
 /* one article for each leader: text in data/presidents/, references numbered in the order they are first cited */
-const lpic=k=>k?k.startsWith('x:')?P.photos[k.slice(2)]:P.photos[k]||media[k]?.img:null;
+const lpic=(k,S=P)=>k?k.startsWith('x:')?S.photos[k.slice(2)]:S.photos[k]||media[k]?.img:null;
 const drawn=a=>/^Illustration/.test(a.cap||'');
 function citer(src,where){const cited=[],times={};return{
  mark:t=>t.replace(/\[\^([\w,]+)\]/g,(_,ids)=>'<sup class="ref">'+ids.split(',').map(id=>{if(!src[id])throw Error(where+': no source '+id);
   let k=cited.indexOf(id)+1;if(!k)k=cited.push(id);times[id]=(times[id]||0)+1;return`<a href="#ref-${k}" id="cite-${k}-${times[id]}" aria-label="Reference ${k}">[${k}]</a>`}).join('')+'</sup>'),
  list:()=>cited.map((id,i)=>{const[t,p,u]=src[id];return`<li id="ref-${i+1}"><span class="up">${Array.from({length:times[id]},(_,j)=>`<a href="#cite-${i+1}-${j+1}" aria-label="Back to use ${j+1} of reference ${i+1}">${times[id]>1?j+1:'^'}</a>`).join(' ')}</span> <a href="${esc(u)}" rel="noopener">${esc(t)}</a>. ${esc(p)}.</li>`}).join('')}}
-function leaderPage(a,n){
- const{mark,list}=citer(P.sources,a.slug);
+const LEADER={S:P,dir:'presidents',crumbs:[['history.html','History'],['presidents.html','Presidents']],type:'Leader',find:'president head of state biography',others:'Other leaders',prev:'Earlier',next:'Later',note:'Opinion pieces and family tributes are marked as such.'};
+const PERSON={S:PP,dir:'people',crumbs:[['people.html','People']],type:'Person',find:'biography life story',others:'Other people',prev:'Previous',next:'Next',note:''};
+const NATION={'w-e-b-du-bois':['American','Ghanaian'],'george-padmore':'Trinidadian','david-adjaye':['Ghanaian','British']};
+function leaderPage(a,n,K=LEADER){
+ const S=K.S;
+ const{mark,list}=citer(S.sources,a.slug);
  const plain=t=>t.replace(/\[\^[\w,]+\]|<[^>]+>/g,'');
- const figure=([k,c])=>{const i=lpic(k);if(!i)throw Error(a.slug+': no photo '+k);return`<figure${i.h>i.w*1.15?' class="tall"':''}>${image(i,plain(c),{sizes:'(max-width:700px) 92vw, 340px'})}<figcaption>${c}. ${credit(i)}</figcaption></figure>`};
- const figs=f=>!f?'':(Array.isArray(f[0])?`<div class="figs">${f.map(figure).join('')}</div>`:figure(f));
+ const figure=([k,c])=>{const i=lpic(k,S);if(!i)throw Error(a.slug+': no photo '+k);return`<figure${i.h>i.w*1.15?' class="tall"':''}>${image(i,plain(c),{sizes:'(max-width:700px) 92vw, 340px'})}<figcaption>${c}. ${credit(i)}</figcaption></figure>`};
+ const figs=f=>!f?'':(Array.isArray(f[0])?`<div class="figs${K===PERSON?' whole':''}">${f.map(figure).join('')}</div>`:figure(f));
  const lead=a.lead.map(t=>`<p>${mark(t)}</p>`).join('');
  const secs=a.sections.map(s=>{const many=s.fig&&Array.isArray(s.fig[0]);
-  return`<section><h2 id="${slug(s.h)}">${esc(s.h)}</h2>${many?'':figs(s.fig)}${(s.p||[]).map(t=>`<p>${mark(t)}</p>`).join('')}${s.ul?`<ul>${s.ul.map(t=>`<li>${mark(t)}</li>`).join('')}</ul>`:''}${many?figs(s.fig):''}</section>`}).join('');
- const img=lpic(a.portrait),prev=P.articles[n-1],next=P.articles[n+1];
- const box=`<aside class="infobox" aria-label="Key facts"><b class="who">${esc(a.full||a.name)}</b>${img?`<figure>${image(img,(drawn(a)?'Illustration of ':'')+a.name,{eager:true,sizes:'(max-width:820px) 92vw, 300px'})}<figcaption>${esc(a.cap)}. ${credit(img)}</figcaption></figure>`:`<p class="note">${esc(a.note)}</p>`}<dl>${a.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></aside>`;
- page(`presidents/${a.slug}.html`,{title:a.name,desc:plain(a.lead[0]),crumbs:[['history.html','History'],['presidents.html','Presidents']],type:'Leader',find:[a.full,'president head of state biography',...a.sections.map(s=>s.h)].filter(Boolean).join(' '),
-  ld:{'@context':'https://schema.org','@type':'Person',name:a.full||a.name,description:plain(a.lead[0]),jobTitle:plain(a.facts[0][1]),nationality:'Ghanaian'},
-  body:`<div class="band"><div class="wrap article">${box}<div class="text">${lead}<nav class="contents" aria-label="Contents"><b>Contents</b><ol>${a.sections.map(s=>`<li><a href="#${slug(s.h)}">${esc(s.h)}</a></li>`).join('')}<li><a href="#references">References</a></li></ol></nav>${secs}<section class="refs"><h2 id="references">References</h2><p class="note">All sources were opened and read on ${P.read}. Opinion pieces and family tributes are marked as such.</p><ol>${list()}</ol></section><nav class="pn" aria-label="Other leaders">${prev?`<a href="${prev.slug}.html"><span>Earlier</span>${esc(prev.name)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><span>Later</span>${esc(next.name)}</a>`:'<span></span>'}</nav></div></div></div>`});
+  return`<section><h2 id="${slug(s.h)}">${esc(s.h)}</h2>${many?'':figs(s.fig)}${(s.p||[]).map(t=>`<p>${mark(t)}</p>`).join('')}${s.ul?.length?`<ul>${s.ul.map(t=>`<li>${mark(t)}</li>`).join('')}</ul>`:''}${(s.after||[]).map(t=>`<p>${mark(t)}</p>`).join('')}${many?figs(s.fig):''}</section>`}).join('');
+ const img=lpic(a.portrait,S),prev=S.articles[n-1],next=S.articles[n+1];
+ const box=`<aside class="infobox" aria-label="Key facts"><b class="who">${esc(a.full||a.name)}</b>${img?`<figure>${image(img,a.note?plain(a.cap):(drawn(a)?'Illustration of ':'')+a.name,{eager:true,sizes:'(max-width:820px) 92vw, 300px'})}<figcaption>${esc(a.cap)}. ${credit(img)}</figcaption></figure>`:''}${a.note?`<p class="note">${esc(a.note)}</p>`:''}<dl>${a.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></aside>`;
+ page(`${K.dir}/${a.slug}.html`,{title:a.name,desc:plain(a.lead[0]),crumbs:K.crumbs,type:K.type,find:[a.full,a.alt,K.find,...a.sections.map(s=>s.h)].filter(Boolean).join(' '),
+  ld:a.slug==='osibisa'?{'@context':'https://schema.org','@type':'MusicGroup',name:a.name,description:plain(a.lead[0])}:{'@context':'https://schema.org','@type':'Person',name:a.full||a.name,description:plain(a.lead[0]),...(K===LEADER?{jobTitle:plain(a.facts[0][1])}:{}),nationality:NATION[a.slug]||'Ghanaian'},
+  body:`<div class="band"><div class="wrap article">${box}<div class="text">${lead}<nav class="contents" aria-label="Contents"><b>Contents</b><ol>${a.sections.map(s=>`<li><a href="#${slug(s.h)}">${esc(s.h)}</a></li>`).join('')}<li><a href="#references">References</a></li></ol></nav>${secs}<section class="refs"><h2 id="references">References</h2><p class="note">All sources were opened and read on ${S.read}.${K.note?' '+K.note:''}</p><ol>${list()}</ol></section><nav class="pn" aria-label="${K.others}">${prev?`<a href="${prev.slug}.html"><span>${K.prev}</span>${esc(prev.name)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><span>${K.next}</span>${esc(next.name)}</a>`:'<span></span>'}</nav></div></div></div>`});
 }
 page('presidents.html',{title:'Presidents and heads of state',lead:'Everyone who has led Ghana since 6 March 1957. Queen Elizabeth II remained head of state until the republic of 1 July 1960.',crumbs:[['history.html','History']],type:'History',find:leaders.map(l=>l[0]).join(' '),
  body:band('',`<div class="grid people">${leaders.map(l=>{const a=P.articles.find(a=>a.name===l[0]||a.full===l[0]||a.alt===l[0]);if(!a)throw Error('no article for '+l[0]);const i=lpic(a.portrait);return`<article class="card"><div class="ph${i?'':' no'}">${i?image(i,(drawn(a)?'Illustration of ':'')+l[0]):l[0].split(' ').map(w=>w[0]).slice(0,2).join('')}</div><h3><a href="presidents/${a.slug}.html">${esc(l[0])}</a></h3><div class="meta">${esc(l[1])}</div><p><b>${esc(l[2])}.</b> ${esc(l[4])}</p><p class="note">${esc(l[3])}.${drawn(a)?' Picture: illustration.':''}</p></article>`}).join('')}</div>`)});
-P.articles.forEach(leaderPage);
+P.articles.forEach((a,n)=>leaderPage(a,n));
+PP.articles.forEach((a,n)=>leaderPage(a,n,PERSON));
 
 /* ---------- regions + assemblies ---------- */
 const kind={Metropolitan:'Metropolitan',Municipal:'Municipal',District:'District'};
@@ -206,8 +214,7 @@ page('movies.html',{title:'Ghanaian movies, old and new',lead:'From the Gold Coa
 /* ---------- people, chiefs, government ---------- */
 const groups=[...new Set(people.map(p=>p[1]))];
 page('people.html',{title:'Notable people',lead:'Leaders, scientists, writers, artists, musicians, athletes and friends from the diaspora.',type:'People',find:'famous ghanaians musicians artists entertainers footballers actors',
- body:`<div class="band"><div class="wrap" data-filter>${chips(groups.map(g=>[slug(g),g]),'Field')}<div class="grid people">${people.map(p=>`<article class="card" id="${slug(p[0])}" data-f="${slug(p[1])}"><div class="ph${pic(p[4])?'':' no'}">${pic(p[4])?image(pic(p[4]),p[0]):p[0].replace(/[^A-Za-z .-]/g,'').split(/[ .]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('')}</div><h3>${esc(p[0])}</h3><div class="meta">${esc(p[2])}</div><p>${esc(p[3])}</p></article>`).join('')}</div></div></div>`});
-for(const p of people)idx.push([p[0],'Person','people.html#'+slug(p[0]),p[1]]);
+ body:`<div class="band"><div class="wrap" data-filter>${chips(groups.map(g=>[slug(g),g]),'Field')}<div class="grid people">${people.map(p=>{const b=bio(p);return`<article class="card" id="${slug(p[0])}" data-f="${slug(p[1])}"><div class="ph${b.img?'':' no'}">${b.img?image(b.img,b.alt):p[0].replace(/[^A-Za-z .-]/g,'').split(/[ .]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('')}</div><h3><a href="${b.url}">${esc(p[0])}</a></h3><div class="meta">${esc(p[2])}</div><p>${esc(p[3])}</p></article>`}).join('')}</div></div></div>`});
 for(const f of C.festivals)idx.push([f[0],'Festival','festivals.html#'+slug(f[0]),f[2]+' '+f[4]]);
 for(const f of C.foods)idx.push([f[0],'Food','food.html#'+slug(f[0]),'']);
 for(const f of films)idx.push([f[0],'Movie','movies.html#'+slug(f[0]),f[2]]);

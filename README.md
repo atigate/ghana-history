@@ -31,7 +31,8 @@ Fill in `site.config.mjs`:
 | `data/presidents/` | Full article for each leader: `first.mjs` (1957–1981), `later.mjs` (1979 to today), `sources.mjs` (references), `photos.json` (extra photos). Cite with `[^id]`; numbers are automatic and an unknown id stops the build |
 | `data/about.mjs` | The About page, its facts box and references. Counts in `{braces}` fill in at build |
 | `data/culture.mjs` | Festivals, food, crafts, music, religion, peoples, phrases, cities |
-| `data/people.mjs` | Notable people |
+| `data/people.mjs` | Cards on the People page. Every name needs an article here or in `data/presidents/`, or the build stops |
+| `data/people-articles/` | Full article for each person: one `.md` file for each group (format explained at the top of `index.mjs`), `sources.mjs` (references), `photos.json` (extra photos). Cite with `[^12]`, the number in `sources.mjs` |
 | `data/government.mjs` | Executive, Parliament, judiciary, agencies, chiefs. Check this one often. |
 | `data/directory.mjs` | Banks, media, hospitals, schools, hotels, films and more, plus the Africa page |
 | `data/listings.json` | Listings you approve |
