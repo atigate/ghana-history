@@ -29,6 +29,7 @@ Fill in `site.config.mjs`:
 | `data/regions.mjs`, `data/districts.json` | Regions and the 261 assemblies |
 | `data/history.mjs` | Timeline and heads of state |
 | `data/presidents/` | Full article for each leader: `first.mjs` (1957–1981), `later.mjs` (1979 to today), `sources.mjs` (references), `photos.json` (extra photos). Cite with `[^id]`; numbers are automatic and an unknown id stops the build |
+| `data/about.mjs` | The About page, its facts box and references. Counts in `{braces}` fill in at build |
 | `data/culture.mjs` | Festivals, food, crafts, music, religion, peoples, phrases, cities |
 | `data/people.mjs` | Notable people |
 | `data/government.mjs` | Executive, Parliament, judiciary, agencies, chiefs. Check this one often. |

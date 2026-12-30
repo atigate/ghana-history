@@ -1,0 +1,46 @@
+// The About page. [^id] cites a source below; {name} is a count worked out from the site's own data at build time.
+export const sources={
+gss:['Population and Housing Census, 2021','Ghana Statistical Service','https://statsghana.gov.gh'],
+parl:['Parliament of Ghana','Official website','https://www.parliament.gh'],
+jud:['Judicial Service of Ghana','Official website','https://judicial.gov.gh'],
+gta:['Visit Ghana','Ghana Tourism Authority','https://visitghana.com'],
+ncc:['National Commission on Culture','Official website','https://ghanaculture.gov.gh'],
+gmmb:['Ghana Museums and Monuments Board','Official website','https://gmmb.gov.gh'],
+whc:['Ghana: World Heritage properties','UNESCO World Heritage Centre','https://whc.unesco.org/en/statesparties/gh'],
+ich:['Ghana: intangible cultural heritage','UNESCO','https://ich.unesco.org/en/state/ghana-GH'],
+loc:['Ghana: A Country Study','Library of Congress, 1995','https://archive.org/details/ghanacountrystud00berr'],
+wiki:['Ghana; Districts of Ghana','Wikipedia','https://en.wikipedia.org/wiki/Ghana'],
+gov:['Mahama government from 2025','Wikipedia','https://en.wikipedia.org/wiki/Mahama_government_from_2025'],
+bbc:['Ghana country profile','BBC News','https://www.bbc.com/news/world-africa-13433790'],
+gra:['Graphic Online','Daily Graphic','https://www.graphic.com.gh'],
+gna:['Ghana News Agency','News agency website','https://gna.org.gh'],
+joy:['MyJoyOnline','News website','https://www.myjoyonline.com'],
+bog:['Bank of Ghana','Official website','https://www.bog.gov.gh'],
+geo:['geoBoundaries','Open database of political boundaries','https://www.geoboundaries.org'],
+osm:['Copyright and licence','OpenStreetMap','https://www.openstreetmap.org/copyright'],
+gn:['About GeoNames','GeoNames','https://www.geonames.org/about.html'],
+osrm:['Open Source Routing Machine','Project OSRM','https://project-osrm.org'],
+ne:['Natural Earth','Public domain map data','https://www.naturalearthdata.com'],
+com:['Licensing','Wikimedia Commons','https://commons.wikimedia.org/wiki/Commons:Licensing'],
+};
+export const lead=['<b>Ghana History</b> is an independent online guide to the history, places, culture and public life of Ghana. It covers the 16 regions and 261 local assemblies, and joins an illustrated reference work to practical tools for getting around the country.','The guide is free to read, needs no account and carries no advertising. It is not a government website and does not speak for any political party, church or traditional authority.'];
+export const facts=[['Type','Online guide and reference work'],['Subject','Ghana: history, places, culture and public life'],['Language','English'],['Launched','27 December 2026'],['Coverage','16 regions, 261 assemblies, {places} places'],['Price','Free, with no account or advertising'],['Status','Independent; not a government website'],['Source files','<a href="https://github.com/atigate/ghana-history">Public on GitHub</a>']];
+export const sections=[
+{h:'Purpose',p:['Information about Ghana is spread across official sites, newspapers, archives and travel pages. Ghana History brings the main facts together in one place, in plain English, and links related subjects so that a reader can move from a person to a place to a period.','A list of sights says little on its own. The guide therefore sets each place beside its story, the customs a visitor will meet there, and the means of reaching it.']},
+{h:'Coverage',p:['The guide is arranged by subject. Its main parts are:'],dl:[
+ ['<a href="history.html">History</a>','A timeline from early farming communities and the gold kingdoms to the Fourth Republic.'],
+ ['<a href="presidents.html">Presidents and heads of state</a>','{leaders} referenced articles, one for every leader since independence.'],
+ ['<a href="regions.html">Regions</a> and <a href="assemblies.html">assemblies</a>','A page for each of the 16 regions and a full list of the 261 metropolitan, municipal and district assemblies.'],
+ ['<a href="places.html">Places</a>','{places} parks, waterfalls, beaches, forts, museums, markets and other sites.'],
+ ['<a href="culture.html">Culture</a>','Peoples, languages, faith, music and manners, with {festivals} <a href="festivals.html">festivals</a> and {foods} <a href="food.html">dishes</a>.'],
+ ['<a href="people.html">People</a>','{people} notable Ghanaians in public life, science, the arts and sport.'],
+ ['<a href="government.html">Government</a>','The executive, Parliament, the courts, public agencies and <a href="chiefs.html">traditional rulers</a>.'],
+ ['<a href="directory.html">Directory</a>','Banks, hospitals, hotels, media houses and other services, with {bloggers} Ghanaian <a href="directory/media.html">bloggers</a> listed by category.']],fig:['Independence Arch (Accra)','Independence Arch, Accra']},
+{h:'Tools and services',p:['The <a href="tools.html">calculators</a> work out distances, coach and ride fares, fuel, flights and travel money without sending the reader to another website. Searches cover {roads} places with distances measured along the road, and about 23,000 smaller towns, suburbs and landmarks.[^osm,gn,osrm]','A live map draws the route between the two places searched for.[^osm,osrm] Prices are estimates and show the date they were last checked. Readers can also save places to a <a href="my-trip.html">trip list</a>, which stays in their own browser.']},
+{h:'Readership',p:['The guide is written for three groups of readers:'],ul:['<b>First-time visitors</b>, who can <a href="travel.html">plan a trip</a>: when to come, entry rules, transport and suggested routes.','<b>The diaspora</b>, with pages on <a href="diaspora.html">heritage travel and returning home</a> and on <a href="culture.html#names">Akan day names</a>.','<b>People who live in Ghana</b>, including pupils and teachers, who need a region, an assembly, a <a href="schools.html">school</a> or a fare.'],fig:['Cape Coast Castle','Cape Coast Castle, a central stop on heritage journeys']},
+{h:'Editorial approach',p:['Text is written for this site from public sources, in its own words. The guide aims for a neutral tone. Articles on political leaders give achievements and criticism alike, and say so when sources disagree or when a source is an opinion piece.','Oral traditions often exist in more than one version. The guide gives the version most widely told.']},
+{h:'Sources and accuracy',id:'sources',p:['Population figures follow the 2021 census.[^gss] Pages on the state draw on Parliament, the Judicial Service and published lists of ministers and districts.[^parl,jud,gov,wiki] Pages on heritage and culture draw on the national museum, tourism and culture bodies and on UNESCO.[^gmmb,gta,ncc,whc,ich] Historical background draws on the Library of Congress country study and on general reference works.[^loc,bbc]','People in office, traditional rulers and recent events were checked against news reports and official pages on {checked}.[^gra,gna,joy] Money information refers to the Bank of Ghana.[^bog] Region boundaries come from geoBoundaries and OpenStreetMap, and Lake Volta from Natural Earth.[^geo,osm,ne]']},
+{h:'Photographs',p:['The guide uses {photos} photographs and illustrations. All come from Wikimedia Commons, under free licences or in the public domain.[^com] The author and licence of each are listed on the <a href="credits.html">photo credits</a> page.'],fig:['Mole National Park','Elephants at Mole National Park']},
+{h:'Privacy and independence',p:['The site sets no cookies and does not track its visitors. The <a href="privacy.html">privacy page</a> explains which outside services supply lettering and maps. A listing in the directory is not a recommendation, and the <a href="terms.html">terms of use</a> set out what readers should check for themselves.']},
+{h:'Limitations',p:['Many directory entries, school dates and travel tips come from general knowledge and have not been checked one by one, so they should be confirmed before use. Locations marked approximate point to the nearest town. Fares, exchange rates and entry rules change often.','{corrections}']},
+];
