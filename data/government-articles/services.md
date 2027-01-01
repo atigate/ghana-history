@@ -282,7 +282,7 @@ In 1986 it was reorganised as the Customs, Excise and Preventive Service, or CEP
 Aaron Kanor, a career customs officer, was appointed on 23 February 2026. He took over from Brigadier General Glover Ashong Annan. [^533]
 A Ghanaian Times feature said customs collected about GH¢4 billion a month in 2024 and GH¢6.1 billion in July 2026. Officers at Aflao use drones to watch the border. [^533]
 
-# economic-and-organised-crime-office | Economic and Organised Crime Office
+# economic-and-organised-crime-office | Economic and Organised Crime Office (EOCO)
 alt: EOCO
 fact: Type | Financial and organised crime
 fact: Short name | EOCO
