@@ -212,3 +212,6 @@ details.more{border:1px solid var(--line);border-radius:14px;padding:12px 16px}d
 @media(min-width:701px){.posts.lead{grid-template-columns:repeat(6,1fr)}.posts.lead .post{grid-column:span 2}.posts.lead .post:first-child{grid-column:3/span 2}.posts.lead .post:nth-child(2){grid-column:1/span 2}.posts.lead .post:nth-child(5){grid-column:2/span 2}}
 
 .sos{margin:-10px 0 22px}
+.posts.branches{margin:4px 0 26px;grid-template-columns:1fr}
+@media(min-width:701px) and (max-width:820px),(min-width:1000px){.posts.branches{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px) and (max-width:1200px){.branches .post{gap:10px;padding-right:8px}.branches .face{width:56px;height:56px}}
