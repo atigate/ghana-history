@@ -1,6 +1,6 @@
-// Sources for services.md. Each one was opened and read on 31 December 2026.
+// Sources for services.md. Each one was opened and read on 31 December 2026 or 1 January 2027.
 // id: [title, publisher and date, address]
-export const read='31 December 2026';
+export const read='31 December 2026 or 1 January 2027';
 export const sources={
 s501:["Constitution of Ghana, chapter 17: The Armed Forces of Ghana","Judicial Service of Ghana","https://www.judicial.gov.gh/index.php/the-armed-forces-of-ghana"],
 s502:["Military High Command briefs Defence Minister on the state of the Ghana Armed Forces","MyJoyOnline, 10 November 2026","https://www.myjoyonline.com/military-high-command-briefs-the-defence-minister-on-the-state-of-the-ghana-armed-forces/"],
@@ -45,4 +45,9 @@ s540:["NAS to procure 400 ambulances, 500 medical motorbikes","Citi Newsroom, Ma
 s541:["Equip ambulances beyond stretchers and sirens: Ambulance Service appeals to government","Citi Newsroom, July 2026","https://www.citinewsroom.com/2026/07/equip-ambulances-beyond-stretchers-and-sirens-ambulance-service-appeals-to-govt/"],
 s542:["NIB reverts to BNI as Parliament approves new security legislation","Citi Newsroom, March 2026","https://www.citinewsroom.com/2026/03/nib-reverts-to-bni-as-parliament-approves-new-security-legislation/"],
 s543:["President Mahama presents 111 vehicles to BNI","Graphic Online, 14 November 2026","https://www.graphic.com.gh/news/general-news/ghana-news-president-mahama-presents-111-vehicles-to-bni.html"],
+s544:["Our history","Economic and Organised Crime Office","https://eoco.gov.gh/about-us/corporate-information/our-history?showall=1"],
+s545:["Functions of the Office","Economic and Organised Crime Office","https://eoco.gov.gh/about-us/corporate-information/functions-of-the-office"],
+s546:["Raymond Archer confirmed as substantive EOCO Executive Director","The New Republic, 2026","https://thenewrepublicgh.com/raymond-archer-confirmed-as-substantive-eoco-executive-director/"],
+s547:["EOCO recovered GH¢110.76 million in 2026, parliamentary committee report shows","3News, December 2026","https://3news.com/news/politics/eoco-recoveries-2026-committee-report"],
+s548:["10 things to know about the Economic and Organised Crime Office (EOCO)","Graphic Online","https://www.graphic.com.gh/news/general-news/10-things-to-know-about-the-economic-and-organised-crime-office-eoco.html"],
 };

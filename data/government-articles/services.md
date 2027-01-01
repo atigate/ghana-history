@@ -247,6 +247,39 @@ In 1986 it was reorganised as the Customs, Excise and Preventive Service, or CEP
 Aaron Kanor, a career customs officer, was appointed on 23 February 2026. He took over from Brigadier General Glover Ashong Annan. [^533]
 A Ghanaian Times feature said customs collected about GH¢4 billion a month in 2024 and GH¢6.1 billion in July 2026. Officers at Aflao use drones to watch the border. [^533]
 
+# economic-and-organised-crime-office | Economic and Organised Crime Office
+alt: EOCO
+fact: Type | Financial and organised crime
+fact: Short name | EOCO
+fact: Head | Executive Director, Raymond Archer
+fact: Set up | 2010, replacing the Serious Fraud Office
+fact: Law | Act 804 of 2010
+fact: Head office | Barnes Road, Accra
+fact: Website | <a href="https://eoco.gov.gh">eoco.gov.gh</a>
+---
+The <b>Economic and Organised Crime Office</b>, known as EOCO, investigates serious financial crime and organised crime. It also works to recover money and property gained from crime. [^544,545]
+
+## History
+Parliament set up the Serious Fraud Office in 1993, because the police alone could not handle complex fraud. [^544]
+That office had no power over human trafficking, money laundering or cybercrime. People convicted of fraud could also leave prison and still enjoy the money. In 2010 Act 804 closed these gaps and replaced it with EOCO. [^544]
+
+## Duties
+- Investigate crimes that cost the state money [^545]
+- Deal with money laundering, human trafficking, cybercrime and tax fraud [^548]
+- Take steps to prevent these crimes [^545]
+- Share information with other agencies in Ghana and abroad [^545]
+
+## Powers
+EOCO can search, seize and freeze property. Courts must convict a person before the proceeds of crime are confiscated under the Act. Its officers have the powers of a police officer, but it takes cases to court only with the authority of the Attorney-General. [^544]
+It does not handle ordinary disputes or thefts between private people. Those go to the <a href="ghana-police-service.html">police</a>. [^548]
+
+## Leadership
+Raymond Archer, a former investigative journalist, became acting head in 2025. He was confirmed as Executive Director from 27 October 2026. Daniel Domelevo, a former Auditor-General, chairs the board. [^546,547]
+
+## Recent work
+A committee of Parliament reported that EOCO handled 450 cases in 2026, with 13 before the courts. It recovered GH¢110.76 million that year. [^547]
+A new EOCO bill is being prepared. Domelevo has said that the present law is too old for the way crime has changed. [^547]
+
 # narcotics-control-commission | Narcotics Control Commission
 fact: Type | Drug control
 fact: Short name | NACOC
