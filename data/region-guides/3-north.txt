@@ -1,0 +1,126 @@
+# northern
+seo|Northern Region, Ghana: Tamale, Yendi and things to do
+hook|The lunga begins to speak. It is a drum squeezed under the arm, and it does not only keep time: it calls out the names of kings who ruled six hundred years ago. In the Northern Region history is played, sung and danced, and a good drummer is also a librarian.
+intro|Tamale is the gateway to the north, and it deserves more than a night between buses. It has one of the most exciting art spaces in Africa, busy markets, and streets full of motorbikes, smocks and the smell of grilled guinea fowl.
+intro|Beyond the city lies Dagbon, a kingdom with its palace at Yendi. Plan around a festival if you can. Damba and the fire festival Bugum show the region at its proudest.
+story|The kingdom of Dagbon|The Dagomba trace their royal line to Naa Gbewaa, whose descendants founded several of the states of northern Ghana. Historians date the birth of the kingdom to some time between the eleventh and fifteenth centuries. Its king, the Ya Na, sits on a pile of skins and not on a stool, so a new chief is enskinned.
++|In the late nineteenth century Germany and Britain drew a border through the kingdom. Yendi fell on the German side until the First World War. A painful dispute over the throne began in 2002 and was settled when a new Ya Na was enskinned in January 2019.
+story|Islam, scholars and trade|Traders and scholars brought Islam along the caravan roads from the north-west. It took root beside older beliefs, and today the call to prayer and the talking drum are heard in the same streets. Kola, cloth and livestock passed through these markets on the way between the forest and the Sahel.
+do|Tamale Craft and Culture|Begin at the Centre for National Culture, where leather workers and smock sellers have their workshops. The central market is a maze of spices, shea butter and cloth. Give Red Clay at least two hours: the buildings, old trains and aircraft are as striking as the art inside them.
+do|Yendi|The Gbewaa Palace is the heart of Dagbon. The Ya Na's court follows rules that are centuries old, and the drummers know the whole royal line by heart. During Damba the town fills with horsemen, dancers and wide swirling smocks.
+new|Kukuo pottery village|Kukuo, Tamale|-|Women in this community on the edge of Tamale shape large pots by hand, without a wheel, as their mothers did before them. You can follow the whole process, from digging clay to the open fire. The pots still keep drinking water cool in homes all over the north.|Ask before taking photographs, and buy something small directly from the potters.
+new|The Dakpema's Palace|Tamale|-|The Dakpema is an old traditional authority in the centre of Tamale. His palace is a working place where elders meet and disputes are heard, and not a tourist site. A short, respectful visit helps you to see how much custom still shapes a modern city.|Go with a local guide. Take off your hat and shoes when you are asked to.
+plan|Half a day: Tamale|Visit the Centre for National Culture, then walk through the central market.
+plan|One day: art and clay|Spend the morning at Red Clay, the afternoon with the potters at Kukuo, and eat guinea fowl in town at night.
+plan|Two days: Dagbon|Add a day in Yendi with a guide who can introduce you at the palace. If you have more time, continue to Mole National Park.
+when|There is one rainy season, from about May to October. November to February is dry and cooler, with dusty harmattan winds. March and April are extremely hot. The dates of Damba and Bugum follow the lunar calendar, so they move about eleven days earlier each year.
+go|Tamale has an airport with flights from Accra, and coaches from Accra and Kumasi. It is the starting point for Mole, Yendi, Bolgatanga and the North East. Motorbike taxis and yellow three-wheelers cover the city.
+before|Dress modestly, especially near mosques and palaces.
+before|Greet people before you ask a question. Greetings matter a great deal here.
+before|Drink plenty of water, and rest at midday in the hot months.
+q|Is Mole National Park in the Northern Region?|Not any more. It has been in the Savannah Region since 2019, but most visitors still travel through Tamale.
+q|What is the Damba festival?|It began as a celebration linked to the birth of the Prophet Muhammad. In Dagbon it has become a great festival of chieftaincy, with processions, drumming and dance.
+q|What should I eat in Tamale?|Try tuo zaafi with green ayoyo soup, grilled guinea fowl, and fresh wagashi cheese.
+# savannah
+seo|Savannah, Ghana: Mole safaris, Larabanga and things to do
+hook|An elephant steps out of the trees, looks around and walks down to the water as if nobody were watching. Above, on the lip of the escarpment, a dozen people have stopped breathing. Mornings at Mole begin like this, and they are the reason most travellers come to the Savannah Region.
+intro|This is Ghana's largest region and one of its emptiest. Roads run for an hour between villages, and the sky seems to take up most of the view.
+intro|Mole and Larabanga are close together and make an easy two days. Add Daboya for weaving and salt, or Salaga for the history of the slave trade, and you will have seen sides of the north that most visitors miss.
+story|The horsemen of Gonja|Oral history tells of Ndewura Jakpa, a leader of mounted warriors from the Mande lands to the north-west, who built the Gonja kingdom in the sixteenth and seventeenth centuries. His sons were placed over different towns, and those divisions still exist. The king, called the Yagbonwura, has his seat at Damongo.
+story|Salt, kola and captives|Gonja stood on the road between the forest and the Sahel. Salt came from Daboya. Kola nuts passed through Salaga, which grew into one of the busiest markets in West Africa. In the nineteenth century people were sold there in great numbers, and the town still carries that memory.
++|The region was separated from the Northern Region in 2019, after the vote of December 2018.
+do|Mole National Park|The park covers almost 5,000 square kilometres, and no fences divide it from the land around. Walks leave early in the morning and again in the afternoon, and jeep drives go further out. From the hotel terrace you may watch elephants bathe while you eat breakfast.
+do|Larabanga Mosque|The mosque is small, white and strangely beautiful, with wooden beams sticking out of its rounded towers. Nobody is sure of its age. Local tradition puts it in 1421, while many historians think that it was built later. Nearby, villagers will show you a stone that is said to have moved back by itself each time road builders took it away.
+new|Mognori Eco Village|Mognori, beside Mole|mognori|This village on the edge of the park shares its daily life with visitors. You can glide along the river by canoe, looking for monkeys, birds and crocodiles, and see how shea nuts are turned into butter. In the evening there is often drumming and dancing.|Book through the park office so that the community expects you. Fees stay in the village.
+do|Daboya Smock Weavers|Pits of dark indigo lie in the open beside the weavers' sheds. Thread is dipped again and again until it is almost black. Across the river flats, women still make salt by washing it out of the earth, as their families have done for centuries.
+do|Salaga Slave Market|A tree marks the place where people were once chained for sale. The wells where captives were washed can still be seen, and a small museum explains the trade. It is a hard visit and an important one, far from the better-known castles of the coast.
+do|Bui National Park|The Black Volta cuts through a line of hills here, and the lake behind the dam has changed the valley. Hippos and a great many birds live along the quieter stretches.
+plan|Half a day: village and mosque|See Larabanga with a village guide, then spend the late afternoon on the terrace at Mole.
+plan|One day: Mole|Take the early walk, rest in the heat, and go out again by jeep or visit Mognori by canoe.
+plan|Three days: Gonja country|Give two days to Mole and Larabanga. On the third, go to Daboya and continue to Tamale.
+when|Wildlife is easiest to see from January to April, when water is scarce and grass is low. It is also very hot by March. The rains, from about May to October, turn the park green and are best for birds and flowers. Gonja Damba follows the lunar calendar.
+go|From Tamale, a good road runs to Damongo and on to Larabanga and Mole. Flights from Accra serve Tamale. Salaga is reached by a separate road from Tamale, or by the ferry from Yeji. Daboya lies north-west of Tamale.
+before|Never walk in Mole without an armed ranger.
+before|Keep food locked away, because baboons and warthogs will steal it.
+before|At Larabanga, pay only at the official visitor point and ask for a receipt.
+q|Will I see elephants at Mole?|Most visitors who stay two nights in the dry season do. Nothing is certain, but the waterholes below the hotel are an excellent place to wait.
+q|Can I go inside the Larabanga Mosque?|Visitors who are not Muslim look at it from outside.
+q|How many nights should I stay?|Two nights at Mole are ideal. You will have time for several walks and a village visit.
+# north-east
+seo|North East, Ghana: Gambaga Escarpment and things to do
+hook|The plain runs flat for miles, and then the ground simply ends. From the edge at Nakpanduri you look down on treetops, threads of smoke and fields that fade into Togo. The Gambaga Escarpment is one of the great views of Ghana, and you may have it entirely to yourself.
+intro|The North East is small, quiet and deeply historic. Mamprugu, the kingdom that rules here, is treated as the elder among the royal houses of the north, and even the king of the Mossi in Burkina Faso has traditional ties with it.
+intro|Come for the landscape and for the sense of an old place carrying on. There are only a few formal attractions, so a local guide makes all the difference. Nalerigu and Gambaga are a few kilometres apart and make a good base.
+story|The elder kingdom|Naa Gbewaa is remembered as the founder from whom the Mamprusi, Dagomba and Nanumba kings descend. His tomb is at Pusiga, in the neighbouring Upper East Region. The king of Mamprugu is the Nayiri, and his palace is at Nalerigu.
++|In the sixteenth century, tradition says, Naa Jaringa built a wall of stone and mud around the town. It lay near the routes used by caravans and slave raiders, and people needed somewhere to run to.
+story|The first capital of the north|The British made Gambaga their headquarters for the Northern Territories in 1897. They moved it to Tamale about ten years later, and the town became quiet again.
++|The region was created in 2019. In the referendum, 99.8 percent of voters supported it.
+do|Gambaga Escarpment|Nakpanduri has the best viewpoints, and paths lead down through the rocks to small streams. Sunset turns the cliffs orange. It is easy to spend a whole day here with a picnic and a guide.
+do|Nalerigu Defence Wall|What remains is low and worn, but standing beside it you can picture a whole town working to protect itself. The guides at the palace tell the legend well, including the honey and milk.
+new|Nakpanduri|Nakpanduri|nakpanduri|This small town sits right on the lip of the escarpment, with the plain spread out far below it. Life is slow, the air is a little cooler than in the lowlands, and the evening sky is the main event. Footpaths start at the edge of town and lead to lookout rocks and small farms.|Stay for sunset, and carry a torch for the walk back.
+new|The Nayiri's Palace|Nalerigu|-|The overlord of Mamprugu lives and holds court here. Chiefs come to be enskinned, and elders sit in the shade to settle land and family matters. During Damba the open ground in front fills with horses, drums and gunpowder smoke.|Go with a guide who can announce you. It is polite to bring kola nuts or a small gift of money.
+new|Gambaga town|Gambaga|Gambaga|This old trading town had a strong Muslim quarter and was later the seat of British rule in the north. A walk through it shows traces of both. It is also known for a settlement where women accused of witchcraft have found refuge.|The settlement is a home for vulnerable people and not a tourist sight. Do not visit it out of curiosity or take photographs.
+plan|Half a day: royal Nalerigu|See the wall and the palace with a local guide.
+plan|One day: along the cliffs|Drive from Gambaga to Nakpanduri, walk to the viewpoints, and stay until sunset.
+plan|Two days: both together|Combine the two, and sleep at Nalerigu or Nakpanduri.
+when|November to February has dry roads and cooler nights, although harmattan dust can hide the view. The air is clearest just after the rains, in October and early November. March and April are very hot. The main rains fall from May to October.
+go|Most visitors come from Tamale or Bolgatanga through Walewale, where the road turns east to Gambaga, Nalerigu and Nakpanduri. Trotros run along it. A hired car gives you more time at the viewpoints.
+before|Bring cash, water and fuel. Services are limited outside the main towns.
+before|Stay back from the cliff edge. There are no barriers.
+before|Check current travel advice for the areas close to Bawku and the northern borders.
+q|What is the North East Region known for?|The Gambaga Escarpment and the ancient Mamprugu kingdom.
+q|Is North East the same as Upper East?|No. They are neighbours. Nalerigu is the capital of North East, and Bolgatanga is the capital of Upper East.
+q|Can I meet the Nayiri?|Sometimes, if the visit is arranged properly through the palace. Be ready to wait, and follow the customs you are shown.
+# upper-east
+seo|Upper East, Ghana: Paga crocodiles, Tongo Hills and things to do
+hook|A woman in Sirigu dips a feather in black paint and draws a line of triangles across a wall, freehand and perfectly straight. Around her the whole house is covered in cows, pythons and patterns of broken calabash. In the Upper East, people live inside their art.
+intro|A lot is packed into this dry and rocky corner of Ghana. Within an hour or two of Bolgatanga you can visit painted houses, a mud cathedral, a pond of sacred crocodiles and a shrine in the hills that is known across West Africa.
+intro|Three days let you see the best of it at an easy pace. Almost every site is run with the community, so your guide is likely to have grown up beside it. Buy a basket before you leave: they are made here and sold all over the world.
+story|People of the earth priests|Many communities here had no kings in earlier times. Families lived in spread-out farm compounds, and the tindaana, or earth priest, cared for the land and its shrines. That office still exists alongside the chiefs.
++|Life on this frontier could be dangerous. In the second half of the nineteenth century armed raiders, among them the forces of Babatu, captured people here and sold them south. At Sandema, the Feok festival celebrates the Builsa victory over them.
+story|Fathers, schools and mud walls|Catholic missionaries, the White Fathers, arrived at Navrongo in 1906. Their church was built in the local way, from earth, and local women decorated it with their own designs.
++|The region was created in 1960 as the Upper Region. It was divided into east and west in 1983.
+do|Tongo Hills and Tengzug|Huge boulders lie piled up as if someone had been playing with them. In the harmattan season the wind whistles through the gaps. The path to the shrine passes the chief's sprawling compound, where hundreds of relatives live under flat roofs joined together.
+do|Sirigu Painted Houses|The designs are not only for beauty. Each one has a meaning, about protection, family or the harvest. The women of SWOPA teach painting and pottery, and you can stay the night in their painted guesthouse.
+do|Paga Crocodile Pond|The story says that a crocodile once saved the life of the town's founder, and his people promised never to harm one again. The animals lie calmly on the bank, and children swim in the same water.
+do|Pikworo Slave Camp|The site is bare and silent. Guides show the hollows in the rock where captives ate, and the stone where those who tried to escape were punished. The songs played on the ringing rocks stay with you for a long time.
+do|Navrongo Cathedral|Step inside and let your eyes get used to the dark. Animals, crosses and patterns in low relief run along every wall, shaped by hand in earth. A small museum next door tells the story of the mission.
+new|Bolgatanga baskets and market|Bolgatanga|Bolgatanga|Bolga baskets are woven from elephant grass, dyed in bright colours and finished with leather handles. The market comes round every three days, and weavers bring their work in from the villages. Look for leather bags, smocks and straw hats as well.|Buy from the weavers or from a cooperative, and ask who made the piece.
+new|Upper East Regional Museum|Bolgatanga|-|A small museum with pottery, musical instruments, jewellery, weapons and chiefs' regalia from across the region. It was first set up in 1972. An hour here gives useful background before you go to the villages.|Opening hours can change, so ask at your hotel. Staff can help you to find guides for the Tongo Hills.
+plan|Half a day: Bolgatanga|Visit the museum, then look for baskets in the market or at a weavers' centre.
+plan|One day: Navrongo and Paga|See the cathedral in the morning, then the crocodile pond and Pikworo.
+plan|Three days: hills and houses|Add a day at Tongo and Tengzug, and another painting with the women of Sirigu.
+when|November to February is the most comfortable time, with warm days and cool nights. March and April often pass 40°C. Rain falls from about May to October, when the land turns green and some tracks are cut. Feok is in December. The Tongo rocks whistle loudest in the harmattan.
+go|Coaches run from Accra and Kumasi to Bolgatanga, and the nearest regular flights land at Tamale. From Bolgatanga, shared taxis go to Navrongo, Paga and Tongo. Sirigu is easier with a hired car or motorbike.
+before|Check your government's travel advice first. Bawku has a long-running conflict with curfews, and there are warnings about the Burkina Faso border.
+before|At the Tengzug shrine everyone goes bare-chested, women included. You can enjoy the hills without going into the shrine.
+before|Touch the crocodiles only when the caretaker tells you to.
+q|Is it safe to sit near the crocodiles at Paga?|People have done so for generations, always with a caretaker. They are wild animals, so follow every instruction.
+q|What is a Bolga basket?|A strong hand-woven basket made of dyed elephant grass, usually with a leather handle. The name comes from Bolgatanga.
+q|Can I take part in a craft class?|Yes. SWOPA at Sirigu offers painting, pottery and basket weaving. Book ahead.
+# upper-west
+seo|Upper West, Ghana: Wechiau hippos, mud mosques and things to do
+hook|Wooden keys ring out across a dusty yard, warm and buzzing, with two players bent over one gyil. Old men nod, a calabash of pito goes round, and somebody starts to dance. The Upper West lies a long way from the coast, and it has kept its own rhythm.
+intro|This is the far corner of the country, and the reward for reaching it is space and calm. Wa is a friendly small city. Around it lie earthen mosques, villages of flat-roofed houses and a river where hippos still live.
+intro|Two or three days are enough for Wa, the hippo sanctuary and Gwollu. Travel with a relaxed timetable, because buses wait until they are full and the best conversations happen while you are waiting.
+story|The Wala kingdom|Wa grew up where Muslim traders, warriors from the east and older farming communities met. From about the seventeenth century its kings, the Wa Naa, ruled with the help of imams and scholars. The palace and the old mosques show how that partnership shaped the town.
+story|Walls against the raiders|In the nineteenth century slave raiders reached deep into this area. Gwollu built one wall around its houses and a second around its farms and water. Other communities hid in caves, such as those at Sankana.
++|The Upper West became a region of its own in 1983. Hilla Limann, President of Ghana from 1979 to 1981, came from Gwollu.
+do|Wechiau Hippo Sanctuary|You drift along the Black Volta in a canoe, with Burkina Faso on the far bank. When the hippos are there, you first see only ears and nostrils. The sanctuary is run by the community, and its income has paid for wells, schools and solar lights.
+do|Wa Naa's Palace|The mud-built front has pillars and triangles that catch the evening light. Past kings are buried in front of it. In the old quarters nearby you can find small, very old mosques between the houses.
+do|Nakore Mosque|The towers lean slightly, and the walls are as smooth as pottery. Worshippers renew the mud by hand after the rains, and that is how the building has survived.
+do|Gwollu Defence Wall|Parts of the wall still stand among the houses. Limann's tomb is in the same town, and so is a pond of sacred crocodiles. Together they make a full and interesting half day.
+do|Gbele Resource Reserve|You need time, a strong vehicle and a tent or a booking at the simple camp. In return you get silence, antelope and some of the best savanna birdwatching in the country.
+new|The gyil makers of Lawra|Lawra|-|The Dagaaba and Lobi build these xylophones from hard wood, with gourds of different sizes underneath. A thin skin over a hole in each gourd gives the buzzing sound. In and around Lawra you can meet makers and players, and perhaps buy an instrument or take a lesson. The music is at its best during Kobine.|Ask in Wa or Lawra for an introduction. Good instruments are made to order and take time.
+new|Upper West Regional Museum|Wa|-|A small collection of sculpture, baskets, photographs and everyday objects. It is a good first stop in the region, because it introduces the Wala, Dagaaba, Sisaala and Lobi peoples before you meet them in the villages.|Check the opening hours when you arrive in Wa.
+plan|Half a day: Wa|See the palace, the old quarter and the museum, then ride out to Nakore in the late afternoon.
+plan|One day: Gwollu|Drive north through Tumu country or Lawra, and see the wall, the tomb and the crocodile pond.
+plan|Two days: the river|Sleep near Wechiau, and go out on the water early in the morning when the animals are active.
+when|The dry season from November to April is best for roads and hippos. December to February brings cool nights and harmattan dust, and March and April are very hot. The rains run from about May to October. Lawra holds Kobine in September or October.
+go|Coaches link Wa with Accra and Kumasi, and take most of a day or a night. The road from Tamale passes Larabanga, so Mole and Wa combine well. Trotros and motorbikes reach the smaller towns.
+before|Ask the imam before you enter any mosque, and take off your shoes.
+before|Wear a life jacket on the river, and never ask the guide to go closer to the hippos.
+before|Check travel advice for the areas along the Burkina Faso border.
+q|When can I see hippos at Wechiau?|The best months are November to June, when the water is low. In the rains they move away from the main river.
+q|Can I combine Wa with Mole National Park?|Yes. Both lie on the same western route, and Larabanga is between Wa and Tamale.
+q|What is a gyil?|The xylophone of the Dagaaba, Lobi and their neighbours. It is played at funerals, festivals and weddings.
