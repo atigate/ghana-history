@@ -182,7 +182,7 @@ details.more{border:1px solid var(--line);border-radius:14px;padding:12px 16px}d
 .pickcat{margin:26px 0 12px}.chips [aria-expanded=true]{background:var(--green);border-color:var(--green);color:#fff}.bloglist h3{margin:4px 0 14px}.bloglist li:target{border-color:var(--green)}
 
 /* leader articles */
-.article{display:flow-root}.article .text>p:first-child{font-size:20px}
+.article{display:flow-root}.article .text>p:first-child,.article .branches+p{font-size:20px}
 .article p,.article li{max-width:70ch}.article p{margin:0 0 16px}
 .infobox{float:right;width:320px;margin:0 0 28px 40px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--mist);font-size:15.5px}
 .infobox .who{display:block;font-size:19px;margin-bottom:12px}.infobox figure{margin:0 0 12px}.infobox img{width:100%;height:auto;border-radius:8px}
@@ -212,6 +212,6 @@ details.more{border:1px solid var(--line);border-radius:14px;padding:12px 16px}d
 @media(min-width:701px){.posts.lead{grid-template-columns:repeat(6,1fr)}.posts.lead .post{grid-column:span 2}.posts.lead .post:first-child{grid-column:3/span 2}.posts.lead .post:nth-child(2){grid-column:1/span 2}.posts.lead .post:nth-child(5){grid-column:2/span 2}}
 
 .sos{margin:-10px 0 22px}
-.posts.branches{margin:4px 0 26px;grid-template-columns:1fr}
+.posts.branches{margin:0 0 24px;grid-template-columns:1fr}
 @media(min-width:701px) and (max-width:820px),(min-width:1000px){.posts.branches{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px) and (max-width:1200px){.branches .post{gap:10px;padding-right:8px}.branches .face{width:56px;height:56px}}
