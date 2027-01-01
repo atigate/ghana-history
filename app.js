@@ -44,6 +44,6 @@ const af=$('#addform');if(af){af.onsubmit=async e=>{e.preventDefault();const d=O
 {const panel=b=>document.getElementById(b.dataset.open||b.dataset.one),set=(b,on)=>{panel(b).hidden=!on;b.setAttribute('aria-expanded',on)};
  const open=[...document.querySelectorAll('[data-open]')],one=[...document.querySelectorAll('[data-one]')];
  open.forEach(b=>b.onclick=()=>{const on=panel(b).hidden;set(b,on);if(!on)one.filter(x=>panel(b).contains(x)).forEach(x=>set(x,false))});
- one.forEach(b=>b.onclick=()=>{const on=panel(b).hidden;one.filter(x=>x.parentNode===b.parentNode).forEach(x=>set(x,false));set(b,on)});
- const go=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;const need=[...open,...one].filter(b=>panel(b).contains(t)&&panel(b).hidden);need.forEach(b=>b.click());if(need.length)t.scrollIntoView({block:'center'})};
- if(open.length){go();addEventListener('hashchange',go)}}
+ one.forEach(b=>b.onclick=()=>{const on=panel(b).hidden;one.filter(x=>x.parentNode===b.parentNode).forEach(x=>set(x,false));set(b,on);if(on&&b.parentNode.classList.contains('eat'))panel(b).scrollIntoView({behavior:'smooth'})});
+ const go=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;const need=[...open,...one].filter(b=>panel(b).contains(t)&&panel(b).hidden);need.forEach(b=>b.click());if(need.length)t.scrollIntoView({block:t.matches('.seclist')?'start':'center',behavior:'instant'})};
+ if(open.length||one.length){go();addEventListener('hashchange',go)}}
