@@ -50,4 +50,9 @@ s545:["Functions of the Office","Economic and Organised Crime Office","https://e
 s546:["Raymond Archer confirmed as substantive EOCO Executive Director","The New Republic, 2026","https://thenewrepublicgh.com/raymond-archer-confirmed-as-substantive-eoco-executive-director/"],
 s547:["EOCO recovered GH¢110.76 million in 2026, parliamentary committee report shows","3News, December 2026","https://3news.com/news/politics/eoco-recoveries-2026-committee-report"],
 s548:["10 things to know about the Economic and Organised Crime Office (EOCO)","Graphic Online","https://www.graphic.com.gh/news/general-news/10-things-to-know-about-the-economic-and-organised-crime-office-eoco.html"],
+s549:["About NADMO","National Disaster Management Organisation","https://nadmo.gov.gh/about"],
+s550:["Director-General","National Disaster Management Organisation","https://nadmo.gov.gh/about/director-general"],
+s551:["National Disaster Management Organisation Act, 1996 (Act 517)","judy.legal","https://www.judy.legal/legislation/akn/gh/act/1996/517"],
+s552:["NADMO says UAE $1m donation can support more than 91,000 flood victims","MyJoyOnline, August 2026","https://www.myjoyonline.com/nadmo-says-uae-1m-donation-can-support-more-than-91000-flood-victims/"],
+s553:["NADMO receives relief items worth $300,000 from Latter-day Saints Church","Adom Online, August 2026","https://www.adomonline.com/nadmo-receives-relief-items-worth-300000-to-support-flood-victims/"],
 };

@@ -195,6 +195,41 @@ The same month the Vice President warned that fires rise every December. She sai
 ## Getting help
 Call 192 for the fire service, or 112 for any emergency. Both are free. [^518]
 
+# nadmo | NADMO
+full: National Disaster Management Organisation
+photo: x:Image from the Kumbungu NADMO office.jpg
+cap: The NADMO office in Kumbungu, Northern Region, in 2022
+fact: Type | Disaster management
+fact: Head | Director-General, Major (Rtd) Dr Joseph Bikanyi Kuyon
+fact: Ministry | Interior
+fact: Set up | 1996
+fact: Law | Act 927 of 2016
+fact: Motto | Prevention Pays
+fact: Emergency | 112 or 0302 964 884
+fact: Website | <a href="https://nadmo.gov.gh">nadmo.gov.gh</a>
+---
+<b>NADMO</b>, the National Disaster Management Organisation, prepares the country for disasters and helps people when they happen. It deals with emergencies such as floods, fires and storms. [^549]
+
+## History
+In May 1994 a world conference in Yokohama, Japan, asked every country to set up a permanent body for disasters. Ghana answered with Act 517 of 1996, which created NADMO under the Ministry of the Interior. [^549]
+Act 927 of 2016 replaced the first law. It gave the organisation a bigger role in planning for disasters and training communities. [^549,551]
+
+## Duties
+- Prepare and update disaster plans [^549]
+- Store relief items and manage how they are shared out [^549]
+- Train and equip volunteer groups [^549]
+- Lead the response and rebuilding after a disaster [^549]
+
+## Across the country
+NADMO has a national office, 16 regional offices, more than 243 district offices and more than 900 zonal offices. [^550]
+
+## The 2026 floods
+Floods on 29 June 2026 forced many people from their homes. On 10 August the United Arab Emirates gave relief items worth $1 million. NADMO said its stock could then support more than 91,000 people. [^552]
+The Church of Jesus Christ of Latter-day Saints gave items worth about $300,000, including food, water, mattresses and mosquito nets. [^553]
+
+## Getting help
+Call 112, or NADMO on 0302 964 884. [^518]
+
 # ghana-immigration-service | Ghana Immigration Service
 photo: x:Ghana immigration service celebration of Ghana @67 independence in Northeast region.jpg
 face: 20% 0 | 20% 20% | 1.5

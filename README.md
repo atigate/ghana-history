@@ -33,6 +33,7 @@ Fill in `site.config.mjs`:
 | `data/culture.mjs` | Festivals, food, crafts, music, religion, peoples, phrases, cities |
 | `data/people.mjs` | Cards on the People page. Every name needs an article here or in `data/presidents/`, or the build stops |
 | `data/people-articles/` | Full article for each person: one `.md` file for each group (format explained at the top of `index.mjs`), `sources.mjs` (references), `photos.json` (extra photos). Cite with `[^12]`, the number in `sources.mjs` |
+| `data/private-security.mjs` | Private security companies shown on `security.html`, from the Ministry of the Interior's 2026 register. Update it when the 2027 renewals appear |
 | `data/government-articles/` | Full article for each minister and leader on the Government page, in the same format: `leaders.md`, `cabinet.md`, `ministers.md`, and `services.md` for the armed forces and security services. Every name in `data/government.mjs` needs one, or the build stops |
 | `data/government.mjs` | Executive, Parliament, judiciary, agencies, chiefs. Check this one often. |
 | `data/directory.mjs` | Banks, media, hospitals, schools, hotels, films and more, plus the Africa page |

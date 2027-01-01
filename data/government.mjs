@@ -14,7 +14,7 @@ export const ministers=[
 // forces: the Ghana Armed Forces first, then the three services under it
 export const forces=[['Ghana Armed Forces','Defence of the country'],['Ghana Army','Land force'],['Ghana Navy','Coast, sea and rivers'],['Ghana Air Force','Air transport, relief and rescue']];
 export const services=[
- ['Ghana Police Service','Law and order'],['Ghana National Fire Service','Fire and rescue'],['National Ambulance Service','Emergency medical care'],['Ghana Immigration Service','Borders, visas and permits'],
+ ['Ghana Police Service','Law and order'],['Ghana National Fire Service','Fire and rescue'],['National Ambulance Service','Emergency medical care'],['NADMO','Disaster management and relief'],['Ghana Immigration Service','Borders, visas and permits'],
  ['Customs Division','Goods and duty at the borders'],['Ghana Prisons Service','Custody and rehabilitation'],['Economic and Organised Crime Office','EOCO: fraud and organised crime'],['Narcotics Control Commission','Drug control'],['Bureau of National Intelligence','Internal intelligence'],
 ];
 export const parties=[
