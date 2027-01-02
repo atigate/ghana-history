@@ -221,14 +221,26 @@ Act 927 of 2016 replaced the first law. It gave the organisation a bigger role i
 - Lead the response and rebuilding after a disaster [^549]
 
 ## Across the country
-NADMO has a national office, 16 regional offices, more than 243 district offices and more than 900 zonal offices. [^550]
+NADMO has a national office, 16 regional offices, 261 district offices and more than 900 zonal offices. [^549]
+These are the numbers it gives for its regional offices. [^554]
+- Ashanti, Kumasi: 032 202 8456
+- Bono, Sunyani: 035 202 4561
+- Central, Cape Coast: 033 213 2784
+- Eastern, Koforidua: 034 202 9901
+- Greater Accra, Accra: 030 277 0124
+- Northern, Tamale: 037 202 4678
+- Upper East, Bolgatanga: 038 202 2341
+- Upper West, Wa: 039 202 3451
+- Volta, Ho: 036 202 5671
+- Western, Takoradi: 031 202 7230
+For the other six regions, call the emergency line. NADMO lists no number for Ahafo, and we could not confirm the ones it shows for Bono East, North East, Oti, Savannah and Western North.
 
 ## The 2026 floods
 Floods on 29 June 2026 forced many people from their homes. On 10 August the United Arab Emirates gave relief items worth $1 million. NADMO said its stock could then support more than 91,000 people. [^552]
 The Church of Jesus Christ of Latter-day Saints gave items worth about $300,000, including food, water, mattresses and mosquito nets. [^553]
 
 ## Getting help
-Call 112, or NADMO on 0302 964 884. [^518]
+Call 112, or NADMO on 0302 964 884. It also gives 0291 913 077 as an emergency line, and 0204 833 556 for WhatsApp. [^518,555]
 
 # ghana-immigration-service | Ghana Immigration Service
 photo: x:Ghana immigration service celebration of Ghana @67 independence in Northeast region.jpg

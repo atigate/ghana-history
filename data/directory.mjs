@@ -28,7 +28,7 @@ export const sections = [
   'Order an official search at the regional Lands Commission before paying. Confirm the seller\'s right to grant the land with the chief or family head.',
   'Use a licensed surveyor and a lawyer, then stamp and register the document under the Land Act, 2020 (Act 1036).',
   'Rent: the Rent Act limits advance rent to six months, although landlords often ask for one or two years. The Rent Control Department handles disputes.'],items:[
-  ['Lands Commission','Nationwide','Searches, title and deed registration.','https://www.lc.gov.gh'],
+  ['Lands Commission','Second Circular Road, Cantonments, Accra','Searches, title and deed registration. Call 0302 429 760, Monday to Friday, 8 am to 5 pm. For complaints, write to complaints@lc.gov.gh.','https://www.lc.gov.gh'],
   ['Meqasa','Online','Large listings site for houses, apartments and land.','https://meqasa.com'],
   ['Jiji Ghana','Online','General classifieds including property. Always inspect in person.','https://jiji.com.gh']]},
  {slug:'cars',title:'Cars for sale and rent',icon:'car',lead:'Buying, renting and moving around by road.',guide:[

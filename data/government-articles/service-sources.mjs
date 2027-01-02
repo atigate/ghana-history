@@ -55,4 +55,6 @@ s550:["Director-General","National Disaster Management Organisation","https://na
 s551:["National Disaster Management Organisation Act, 1996 (Act 517)","judy.legal","https://www.judy.legal/legislation/akn/gh/act/1996/517"],
 s552:["NADMO says UAE $1m donation can support more than 91,000 flood victims","MyJoyOnline, August 2026","https://www.myjoyonline.com/nadmo-says-uae-1m-donation-can-support-more-than-91000-flood-victims/"],
 s553:["NADMO receives relief items worth $300,000 from Latter-day Saints Church","Adom Online, August 2026","https://www.adomonline.com/nadmo-receives-relief-items-worth-300000-to-support-flood-victims/"],
+s554:["Regional Offices","National Disaster Management Organisation","https://nadmo.gov.gh/regions"],
+s555:["Contact Us","National Disaster Management Organisation","https://nadmo.gov.gh/contact"],
 };

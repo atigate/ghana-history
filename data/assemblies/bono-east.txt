@@ -1,0 +1,228 @@
+# Atebubu-Amantin
+lead|Yam country at the heart of the region, with a teachers' college and a long memory of trade.
+pop|72993|71954
+made|2004, when the old Atebubu District was divided. It became a municipality in 2018.
+near|Pru East, Sene West, Kintampo South and Nkoranza North. Ashanti lies to the south.
+towns|Atebubu, Amantin, Jato Zongo, Kumfia, Fakwasi, Akokoa, New Konkrompe
+p|Two towns, one municipality|Atebubu and Amantin are the two main towns, and most people live in or near them. Atebubu is the capital. Its name is usually explained by two Twi words, ate for wild yam and buo for a place, which suits a town that still lives from yams.
+p|A market town on an old road|In the nineteenth century Atebubu was one of the market towns between the forest and the savanna, on the way to the great market at Salaga. By the early 1890s it was under British protection, at a time of trouble with Asante. Today lorries still stop here on the road between Ejura and Yeji.
+p|Learning to teach|Atebubu College of Education trains teachers for basic schools. It brings students from across the middle and the north of the country, and it is the best known institution in town.
+visit|Atebubu works best as a stop on the way to Yeji and the lake. Look for the yam market, where tubers are stacked in long rows by size.
+things|Yeji Port
+school|Amanten Senior High School|020 155 5525
+school|New Krokompe Community Senior High School|024 215 2364
+school|Atebubu College of Education|
+health|Atebubu District Hospital
+health|Akomade Clinic
+health|Kumfia Healthcare
+stay|Kwaapons Hotel Annex|
+src|Atebubu-Amantin Municipal District|https://en.wikipedia.org/wiki/Atebubu-Amantin_Municipal_District
+src|Atebubu|https://en.wikipedia.org/wiki/Atebubu
+gd|35
+# Kintampo North
+lead|The middle of Ghana, known for its waterfalls and for one of the oldest farming cultures in West Africa.
+pop|69520|69988
+area|4,859
+made|2004, when Kintampo District was divided in two. It became a municipality in 2008.
+near|Central Gonja, Bole and East Gonja in the Savannah Region, with Kintampo South and the Pru districts inside Bono East.
+towns|Kintampo, Kunsu, Babatokuma
+p|The centre of the country|Kintampo sits on the main road from Kumasi to Tamale, and a small monument marks the point long treated as the centre of Ghana. Buses, food sellers and travellers from north and south meet here at every hour of the day.
+p|A name known to archaeologists|The Kintampo culture, which takes its name from sites around the town, lasted from about 2500 to 1400 BC. Its people made pottery, polished stone axes and beads, built houses and kept animals. Theirs are among the earliest settled farming communities known in this part of Africa.
+p|Farms and training|Cashew and mango trees cover much of the land, next to fields of yam, maize, cassava and beans. Kintampo College of Health and Well-being trains health workers for the whole country.
+p|A famous son|Baba Yara, one of the great wingers of Ghanaian football, came from Kintampo. The stadium in Kumasi carries his name.
+visit|Give the waterfalls a morning and Fuller Falls an afternoon. Both are close to town, and taxis know the way.
+things|Kintampo Waterfalls;Fuller Falls;Centre of Ghana Monument
+school|Kintampo Senior High School|050 346 5527
+school|Kintampo College of Health and Well-being|
+health|Kintampo District Hospital
+health|Yizura Hospital
+stay|Falls Executive Lodge|
+stay|Falls Palace Hotel|
+stay|Royal Diamond Hotel|
+stay|Vason Hotel|
+stay|Kintampo Co-operative Union Guest House|035 209 2772
+src|Kintampo|https://en.wikipedia.org/wiki/Kintampo,_Ghana
+src|Kintampo complex|https://en.wikipedia.org/wiki/Kintampo_Complex
+gd|43
+# Kintampo South
+lead|Quiet farming country around Jema, on the road between Techiman and Kintampo.
+pop|45465|43661
+area|1,431
+made|2004, from the southern part of Kintampo District. The assembly was inaugurated on 24 August 2004.
+near|Kintampo North, Nkoranza, Techiman, Atebubu-Amantin and Pru, with Wenchi in the Bono Region to the west.
+towns|Jema, Amoma, Anyima, Apesika, Krabonso
+p|Jema and its villages|Jema is the capital. Around it lie about 120 settlements, most of them small farming villages. Amoma, Anyima, Apesika and Krabonso are among the larger ones.
+p|Where the land opens out|Here the forest gives way to open woodland. Families grow yam, maize and cassava for food and for sale, and the main north road carries the harvest to the markets at Techiman and beyond.
+visit|Most visitors pass through on their way to Kintampo. Jema is a handy place to rest, eat and buy fruit at the roadside.
+things|Kintampo Waterfalls
+school|Jema Senior High School|020 719 1354
+school|New Longoro Community Senior High School|050 309 6751
+health|Kintampo South District Hospital
+health|Anoma Health Centre
+stay|Camp St. Michaels Hotel|
+stay|Yakam Hotel|024 441 5966
+src|Kintampo South District|https://en.wikipedia.org/wiki/Kintampo_South_District
+gd|44
+# Nkoranza North
+lead|Home of the Boabeng-Fiema monkeys, in low farming country around Busunya.
+pop|28744|27724
+made|2008, when Nkoranza District was divided in two.
+near|Kintampo South, Nkoranza South, Atebubu-Amantin and Techiman.
+towns|Busunya, Boabeng, Fiema, Yefri, Dromankese
+p|A small district with a famous forest|Busunya is the capital of one of the least populated districts in the region. Its best known villages are Boabeng and Fiema, twin communities that share a patch of forest with two kinds of monkey.
+p|Monkeys protected by belief|The mona and colobus monkeys here are seen as children of the local gods. Harming one is forbidden, and dead monkeys are buried. Local rules protected them long before the forest had any legal status.
+p|Life on the land|Nearly everyone farms. Yam, maize, groundnuts and cashew are the main crops.
+visit|Stay overnight near Boabeng-Fiema if you can. The monkeys are easiest to see early in the morning.
+things|Boabeng-Fiema Monkey Sanctuary
+school|Busunya Senior High School|024 301 8825
+school|Osei Bonsu Senior High School|024 316 0570
+stay|Adwapa Hotel|
+src|Nkoranza North District|https://en.wikipedia.org/wiki/Nkoranza_North_District
+src|Busunya|https://en.wikipedia.org/wiki/Busunya
+gd|46
+# Nkoranza South
+lead|An old Bono state that fought for its freedom, and a busy market for yam and maize.
+pop|57112|57530
+area|913
+made|2008, when Nkoranza District was divided. It became a municipality in 2012.
+near|Nkoranza North and Techiman. Offinso North and Ejura-Sekyedumase in Ashanti lie to the south.
+towns|Nkoranza and about 125 smaller settlements
+p|The town that said no|Nkoranza was long part of the Asante empire. In 1892 and 1893 it led a rising of Bono towns against Asante rule. There were several battles, and the fighting helped to draw the British into the area.
+p|One paramount chief|The municipality has about 126 settlements under one paramount chief, whose seat is at Nkoranza.
+p|Market and farms|Farmers bring yam, maize and other food to Nkoranza market, and traders carry it south to Kumasi and Accra. The town also has a technical institute.
+visit|Nkoranza is a good base for Boabeng-Fiema, which is a short drive to the north.
+things|Boabeng-Fiema Monkey Sanctuary
+school|Nkoranza Senior High/Technical School|020 899 4158
+school|Nkoranza Technical Institute|024 413 9372
+school|Kwabre Senior High School|020 822 9195
+school|St. Benedict Senior High School|
+health|St. Theresa's Hospital
+health|Happy Family Clinic
+stay|Big J Hotel|
+stay|Han-ser Hotel|024 323 1444
+stay|Mikesapp Hotel and Restaurant|
+src|Nkoranza|https://en.wikipedia.org/wiki/Nkoranza
+gd|45
+# Pru East
+lead|The lake shore at Yeji, where the road from Kumasi runs into the water and the ferry takes over.
+pop|51087|50458
+made|2018, when Pru District was split into east and west. Pru itself was cut from Atebubu in 2004.
+near|East Gonja across the lake, both Sene districts, Atebubu-Amantin and Pru West.
+towns|Yeji and many fishing villages along the shore
+p|Yeji, the lake port|Yeji is the capital and one of the busiest landing places on Lake Volta. Canoes bring in fresh, smoked and dried fish, and traders send it all over the country. The town had 29,515 people in the 2010 census.
+p|The crossing to Makango|A ferry links Yeji with Makango in the Savannah Region. When bridges further west are closed, lorries queue here to go north. Breakdowns have stopped the service before, so ask about it the day before you travel.
+p|Chumburu homeland|Yeji is home to a branch of the Chumburu people. Their relatives live across the lake, and the speech of Yeji differs clearly from theirs. Konkomba, Gonja and many fishing families share the town.
+visit|Come at first light, when the boats land. Do not board an overloaded canoe, and wear a life jacket on the water.
+things|Yeji Port
+school|Yeji Senior High/Technical School|054 075 2358
+stay|Annini Guesthouse|
+src|Yeji|https://en.wikipedia.org/wiki/Yeji,_Ghana
+src|Pru East District|https://en.wikipedia.org/wiki/Pru_East_District
+gd|47
+# Pru West
+lead|Farms and trading villages around Prang, a short way inland from the lake.
+made|15 March 2018, from the western part of Pru District.
+near|Pru East, Sene West, Atebubu-Amantin, Nkoranza and both Kintampo assemblies.
+towns|Prang, Zabrama, Abease, Dama-Nkwanta, Komfourkrom, Beposo, Buipe, Aboa, Adabrase, Ajalaja
+p|A young district|Pru West is one of the newest districts in the region. It has 88 communities, and Prang is the capital. The land is run through a town council at Prang and two area councils, Abease and Ajaraja/Beposo.
+p|Farmers and traders|Most people in Prang farm or trade. The town lies on the road between Atebubu and Yeji, so goods for the lake pass through every day.
+visit|There are no large sights here. Stop for food at Prang, then continue to the lake at Yeji.
+things|Yeji Port
+school|Prang Senior High School|024 268 2648
+school|Abeaseman Community Day Senior High School|027 545 9058
+health|Zabrama Health Centre
+src|Pru West District|https://en.wikipedia.org/wiki/Pru_West_District
+src|Prang|https://en.wikipedia.org/wiki/Prang,_Ghana
+gd|230
+# Sene East
+lead|Wide, thinly settled land beside Lake Volta, with Kajaji as its capital.
+pop|38433|33648
+area|4,392
+made|2012, from the eastern part of Sene District. It was inaugurated at Kajaji on 28 June 2012.
+near|East Gonja to the north, Krachi West across the water, Sene West, and Afram Plains to the south.
+towns|Kajaji, Bassa
+p|Land and water|Sene East covers more than 4,000 square kilometres but has only about 72,000 people. Much of its edge is lake shore, and many families live from fishing as well as farming.
+p|Room to grow|The assembly sees the large area of open land as its best chance for farming. Distances between villages are long.
+visit|This is country for patient travellers. Check the state of the roads before you set out, above all from June to October.
+things|Digya National Park
+school|Kajaji Senior High School|054 270 1071
+school|Bassa Community Senior High School|024 697 7853
+src|Sene East District|https://en.wikipedia.org/wiki/Sene_East_(district)
+gd|48
+# Sene West
+lead|Kwame Danso and the western approach to Digya, the oldest protected area in Ghana.
+pop|35481|34355
+area|2,885
+made|2012, when Sene District was divided. This part kept the old capital.
+near|Sene East, Pru West and Atebubu-Amantin, with Sekyere in the Ashanti Region to the south-west.
+towns|Kwame Danso
+p|Kwame Danso|The capital was once called Donkore. It is best known today for its senior high and technical school, which takes students from all over the region.
+p|On the edge of the wild|Digya National Park lies on a peninsula in Lake Volta, south-east of here. The area was first protected in 1900 and became a national park in 1971. It has elephants, antelopes, at least six kinds of primate and more than 230 kinds of bird.
+visit|Arrange any trip to Digya with the Wildlife Division well in advance. There are few facilities for visitors.
+things|Digya National Park
+school|Kwame Danso Senior High/Technical School|024 323 4505
+src|Sene West District|https://en.wikipedia.org/wiki/Sene_West_(district)
+src|Kwame Danso|https://en.wikipedia.org/wiki/Kwame_Danso
+src|Digya National Park|https://en.wikipedia.org/wiki/Digya_National_Park
+gd|49
+# Techiman
+lead|The regional capital, a royal Bono town and the home of one of the largest markets in West Africa.
+pop|118699|124636
+area|639
+made|The first Techiman District dates from 1989. It became a municipality in 2012, when the north was split off.
+near|Techiman North, Nkoranza South, Wenchi in the Bono Region and Offinso North in Ashanti.
+towns|Techiman, Tanoso, Nkwaeso
+p|Born from a lost capital|After Asante took Bono Manso in 1723, the centre of the Bono state moved to Techiman. Its rulers then served under Asante for more than a hundred years. In 1877 the town was destroyed after it tried to break away, and its people fled to Gyaman. They were only able to return in 1896.
+p|Where the roads meet|Roads from Kumasi, Sunyani, Wa and Tamale all come together here. That is why the market grew so large. Yam, maize, tomatoes and beans arrive from the farms around and leave again for the cities and for neighbouring countries.
+p|A capital since 2019|Techiman became the capital of the new Bono East Region after the referendum of December 2018. It has the largest population, the most schools and the most hospitals in the region. Bono people live here beside Gonja, Dagomba, Sisala, Mamprusi and many others.
+visit|See the market between Wednesday and Friday. Then visit the sacred rocks at Tanoboase.
+things|Techiman Market;Tanoboase Sacred Grove;Buoyem Caves;Kristo Buase Monastery
+school|Techiman Senior High School|024 643 9713
+school|Our Lady of Mount Carmel Girls Senior High School|024 481 6110
+school|Yeboah Asuamah Senior High School|024 365 3287
+school|Kesse Basahyia Senior High School|024 788 3533
+school|Gyarko Community Day Senior High School|050 758 8333
+school|Abrafi Senior High School|020 830 3681
+school|Kwarteng Ankomah Senior High School|020 040 2114
+school|Krobo Community Senior High School|020 819 0244
+school|Valley View University, Techiman campus|
+school|Krobo Nurses' Training College|
+health|Holy Family Hospital
+health|Valley View Adventist Hospital
+health|Opoku Agyemang Hospital
+health|Mount Olives Hospital
+health|Abrafi Women and Children Hospital
+health|Amoako Health City
+health|Tanoso Health Centre
+stay|Encom Hotel|020 681 7239
+stay|Premier Palace Hotel|
+stay|Agyeiwaa Hotel|
+stay|Dery Hotel|
+stay|Dymn's Hotel|
+stay|Golda Hotel|
+stay|Unity Hotel|
+stay|Nyame Nnae Hotel|
+stay|Continental Lodge|
+stay|Macrita Guest House|
+src|Techiman|https://en.wikipedia.org/wiki/Techiman
+gd|55
+# Techiman North
+lead|Tomato farms, sacred rocks and the villages around Tuobodom.
+pop|50248|52281
+made|28 June 2012, from the northern part of Techiman.
+near|Techiman, Wenchi in the Bono Region, and Kintampo South.
+towns|Tuobodom, Aworowa, Buoyem, Offuman, Tanoboase, Krobo
+p|Tuobodom and its tomatoes|Tuobodom is the capital. Farmers here grow tomatoes and green pepper on a large scale, and at harvest time crates line the roads on their way to market.
+p|Rocks, caves and groves|Some of the best known sights near Techiman are in this area. The sacred grove at Tanoboase belongs to the story of the Bono people, and the cliffs at Buoyem shelter a large colony of bats.
+p|Schools|The district has several senior high schools for its size, among them a Catholic seminary school at Buoyem.
+visit|Go to Tanoboase and Buoyem with a local guide. Both are easy day trips from Techiman.
+things|Tanoboase Sacred Grove;Buoyem Caves;Kristo Buase Monastery;Bono Manso
+school|Tuobodom Senior High/Technical School|020 862 7025
+school|Ameyaw Akumfi Senior High/Technical School|024 441 4038
+school|Guakro Effah Senior High School|020 549 8470
+school|St. Francis Seminary/Senior High School, Buoyem|020 906 9069
+health|Aworowa Health Centre
+health|Enape Clinic
+src|Tuobodom|https://en.wikipedia.org/wiki/Tuobodom
+src|Techiman North District|https://en.wikipedia.org/wiki/Techiman_North_District
+gd|56

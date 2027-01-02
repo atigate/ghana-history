@@ -29,6 +29,8 @@ Fill in `site.config.mjs`:
 | `data/regions.mjs`, `data/districts.json` | Regions and the 261 assemblies |
 | `data/food-articles.txt` | The 12 food articles: story, traditions, ingredients, steps, variations, questions |
 | `data/restaurants.json` | Restaurants in each assembly, made by `tools/restaurants.mjs` from OpenStreetMap downloads (see the top of that file). Do not edit by hand |
+| `data/assemblies/` | Assembly pages, one text file per region (Bono East so far). Add a file for another region and its pages and buttons appear. |
+| `data/census-2021.json` | People in each assembly, approved upgrades, and chief executives where known |
 | `data/region-guides/` | Region guides and things to do for all 16 regions (`1-south.txt`, `2-middle.txt`, `3-north.txt`; format explained in `loader.mjs`), with extra photos in `photos.json` |
 | `data/history.mjs` | Timeline and heads of state |
 | `data/presidents/` | Full article for each leader: `first.mjs` (1957–1981), `later.mjs` (1979 to today), `sources.mjs` (references), `photos.json` (extra photos). Cite with `[^id]`; numbers are automatic and an unknown id stops the build |
